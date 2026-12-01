@@ -1,21 +1,21 @@
 {
   "user": "MRNIU",
-  "generatedAt": "2026-11-25T02:07:47.210Z",
+  "generatedAt": "2026-12-01T02:10:23.514Z",
   "stats": {
-    "totalCommits": 2283,
+    "totalCommits": 2285,
     "totalPRs": 265,
     "totalReviews": 6,
     "totalIssues": 89,
     "totalComments": 195,
     "activeRepos": 86,
     "earliestEvent": "2017-11-13T08:04:30Z",
-    "latestEvent": "2026-11-24T11:59:59Z"
+    "latestEvent": "2026-11-30T06:19:03Z"
   },
   "months": [
     {
       "key": "2026-11",
       "file": "2026-11.json",
-      "eventCount": 18,
+      "eventCount": 21,
       "repos": [
         "EHAPower/devcontainers",
         "EHAPower/eha-sdk",
@@ -25,17 +25,18 @@
         "hpmicro/hpm_sdk"
       ],
       "breakdown": {
-        "commit": 7,
+        "commit": 9,
+        "ai_summary": 1,
         "issue_comment": 1,
         "issue": 8,
         "ai_roast": 2
       },
       "repoBreakdown": {
+        "EHAPower/devcontainers": 4,
         "MRNIU/brt-can-protocol": 1,
         "MRNIU/odrive-can-driver": 3,
         "hpmicro/hpm_sdk": 8,
         "cherry-embedded/CherryUSB": 1,
-        "EHAPower/devcontainers": 2,
         "EHAPower/eha-sdk": 1
       }
     },

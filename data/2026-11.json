@@ -2,6 +2,74 @@
   "month": "2026-11",
   "events": [
     {
+      "id": "commit-82cf1055680d93430d84f9c1e75a526f3ec45884",
+      "type": "commit",
+      "ts": "2026-11-30T06:19:03Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "feat",
+      "data": {
+        "sha": "82cf1055680d93430d84f9c1e75a526f3ec45884",
+        "message": "feat(image): arm64 镜像也带 TriCore 工具链，测试依赖改用 httpx2\n\nTriCore GCC 上游只有 linux/amd64 预编译包，原来整段包在 `TARGETARCH = amd64`\n里，arm64 变体拿到的镜像没有这套编译器，在 Apple Silicon 与 arm64 Linux 上\n`tc397-split` 编不过。\n\n现在 arm64 变体在解包前先装 amd64 的多架构运行库（libc、libstdc++、zstd、GMP、\nMPC、MPFR），由容器的 x86-64 兼容层直接执行编译器；解包与\n`tricore-elf-gcc -dumpmachine` 检查移到两个架构共用的位置。缺 libzstd1 时 gcc\n能起而 cc1 报错，清单里因此必须带上它。\n\n预置虚拟环境把 httpx 换成 httpx2：starlette 新版 TestClient 只认 httpx2，\n装 httpx 时 `from fastapi.testclient import TestClient` 直接报缺包。\n\n验证：`docker build --platform linux/arm64` 构建通过；镜像内\n`tricore-elf-gcc -dumpmachine` 为 tricore-elf，能编出 TriCore 目标文件；\n在该镜像里构建 tc397-split 与 hpm-integrated 通过；预置环境里\n`fastapi.testclient` 可导入。CI 的两个 runner 均为原生架构，arm64 走真实的\narm64 apt 流程。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 20,
+        "deletions": 10
+      }
+    },
+    {
+      "id": "commit-facd30a1170ed7fff2dc824b8ba6c4ff9fdea720",
+      "type": "commit",
+      "ts": "2026-11-30T03:06:04Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "feat",
+      "data": {
+        "sha": "facd30a1170ed7fff2dc824b8ba6c4ff9fdea720",
+        "message": "feat(image): 预装 TC397 工具链和 Python 测试工具\n\n在 amd64 镜像中安装并校验 TriCore GCC 13.4.1，供 TC397 固件构建使用。在两个架构的 Python 环境中预装 pytest 和 httpx，让固件 CI 直接使用镜像中的测试工具。\n\n验证 Dockerfile 通过 BuildKit 静态检查，并在现有 amd64 镜像中验证 TriCore GCC 可配置和构建 TC397 固件。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 14,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "ai-summary-month-2026-11",
+      "type": "ai_summary",
+      "ts": "2026-11-30T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "period": "month",
+        "range": {
+          "start": "2026-11-01",
+          "end": "2026-11-30",
+          "label": "2026-11"
+        },
+        "content": "11 月整体活跃度从 10 月的 50 个 commit 明显回落到 9 个 commit，且仍为 0 个 PR 和 0 个 review；工作重心从 10 月的 docs 类改动转向以 feat 为主的功能交付。主要工作流集中在镜像工具链预装（如 TriCore、TC397、Lustre）、CAN 协议与原生 C17 驱动实现，以及 hpmicro/hpm_sdk 的问题处理，代表仓库包括 MRNIU/odrive-can-driver、MRNIU/brt-can-protocol 和 EHAPower/devcontainers。本月 8 个 issue 主要集中在 hpmicro/hpm_sdk，但社区互动仍然很低，只留下 1 条评论。与上一周期相比， 6 个活跃仓库保持不变，提交量下降但功能方向更聚焦于嵌入式工具链和 CAN 原生实现，体现从广覆盖文档维护转向深度功能开发。",
+        "highlights": [
+          "9 commits, 0 PRs, 0 reviews, 8 issues, 1 comments, 6 active repos",
+          "Top repo: hpmicro/hpm_sdk"
+        ],
+        "patterns": [
+          "Primary activity type: feat",
+          "Commit-heavy period"
+        ],
+        "risks": [],
+        "stats": {
+          "totalCommits": 9,
+          "totalPRs": 0,
+          "totalReviews": 0,
+          "totalIssues": 8,
+          "totalComments": 1,
+          "activeRepos": 6,
+          "topRepo": "hpmicro/hpm_sdk"
+        },
+        "continuity": {
+          "carriedThemes": [],
+          "changedSincePrevious": [
+            "Top repo shifted from EHAPower/eha-sdk to hpmicro/hpm_sdk",
+            "Dominant semantic tag changed from docs to feat",
+            "Commit volume decreased by 41"
+          ]
+        }
+      }
+    },
+    {
       "id": "commit-83d5f28c7d81d6f4cc137e5813923b6d33605dff",
       "type": "commit",
       "ts": "2026-11-24T11:59:59Z",
