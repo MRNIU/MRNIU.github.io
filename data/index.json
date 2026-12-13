@@ -1,17 +1,33 @@
 {
   "user": "MRNIU",
-  "generatedAt": "2026-12-01T02:10:23.514Z",
+  "generatedAt": "2026-12-13T02:09:14.087Z",
   "stats": {
-    "totalCommits": 2285,
+    "totalCommits": 2295,
     "totalPRs": 265,
     "totalReviews": 6,
-    "totalIssues": 89,
+    "totalIssues": 90,
     "totalComments": 195,
-    "activeRepos": 86,
+    "activeRepos": 87,
     "earliestEvent": "2017-11-13T08:04:30Z",
-    "latestEvent": "2026-11-30T06:19:03Z"
+    "latestEvent": "2026-12-13T00:00:00Z"
   },
   "months": [
+    {
+      "key": "2026-12",
+      "file": "2026-12.json",
+      "eventCount": 12,
+      "repos": [
+        "MRNIU/PixelLens"
+      ],
+      "breakdown": {
+        "ai_roast": 1,
+        "commit": 10,
+        "issue": 1
+      },
+      "repoBreakdown": {
+        "MRNIU/PixelLens": 11
+      }
+    },
     {
       "key": "2026-11",
       "file": "2026-11.json",

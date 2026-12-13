@@ -1,0 +1,164 @@
+{
+  "month": "2026-12",
+  "events": [
+    {
+      "id": "ai-roast-2026-12-07",
+      "type": "ai_roast",
+      "ts": "2026-12-13T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "weekRange": "2026-12-07 ~ 2026-12-13",
+        "content": "MRNIU/PixelLens 这周直接上演 10 个 feat、0 个 review 的单人发布冲刺，从双语保护一路 feat 到 1.0.0 签名，版本号倒是先毕业了。结果唯一一个 issue 还是双目检测画面铺不满视场，说明发布素材比 StereoImage 面板更懂铺满。下周建议给 git push 也加个静态画面安全保护。",
+        "status": "draft",
+        "stats": {
+          "totalCommits": 10,
+          "topRepo": "MRNIU/PixelLens"
+        }
+      }
+    },
+    {
+      "id": "commit-05ebbbae595f2c6255aabbc417b04feb8b528314",
+      "type": "commit",
+      "ts": "2026-12-12T21:10:23Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "05ebbbae595f2c6255aabbc417b04feb8b528314",
+        "message": "feat(check): 双目覆盖层改米制尺寸，新增刷新率与局部调光检测\n\n- 双目画面改用按米给尺寸的面板（3.6 m），覆盖范围从 dp 封顶的约一半提到约 74%×75%\n- 覆盖层面板直接挂在相机锚定实体上：子节点拿不到锚定的运行时变换，之前会挂错位置\n- 双目与动态覆盖层拆成两个锚定实体，按帧类型互斥启用\n- 新增 PH-25 刷新率与抖动：帧锁定的移动竖条，同时显示实测 Hz 与帧间隔抖动\n- 新增 PH-26 局部调光分区：5×3 与 1×1 两组亮块，用于观察背光分区与光晕\n- PH-06 棋盘 1–2 px 两档改用 4096 纹理，避免缩放糊成灰色\n- 新增 PatternSpec 参数校验单测；AGENTS 补充覆盖层尺寸实测与未解决限制，链接 issue #1\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 338,
+        "deletions": 52
+      }
+    },
+    {
+      "id": "issue-1-MRNIU/PixelLens",
+      "type": "issue",
+      "ts": "2026-12-12T21:02:26Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": null,
+      "data": {
+        "number": 1,
+        "title": "双目检测画面无法铺满视场（StereoImage 面板尺寸有上限）",
+        "state": "open",
+        "body": "## 现象\n\nVR 检测项（VR-01 单眼遮罩、VR-03 双眼亮度、VR-04 双眼色温）走 `StereoImage` 面板，**铺不满视场**：头显里看到的是一块矩形，转动头部或移动视线就露出黑边，和走 `FullFieldPlane` 的其他检测项不一致。\n\n## 根因\n\n- 静态图案走 `FullFieldPlane`：ECS 平面，3.6 m × 3.6 m 挂在 1.2 m 处，原生光栅化，任何视角都铺满。\n- 双目画面只能走 SpatialUI 的 `attachmentPanelComponent` + `StereoImage`（SDK 6.3.4 的 core / foundation / platform 里都没有按眼渲染的材质或渲染层 API，`find -iname '*stereo*'` 只命中 design 模块的 `StereoImage`）。\n- 面板有尺寸上限，**单块面板最多覆盖视场中间一部分**。\n\n## 实测数据（5120×2880 spatial 截图上的覆盖比例）\n\n| 尺寸指定方式 | 覆盖宽 | 覆盖高 |\n| --- | --- | --- |\n| `panelSize(1200.dp, 720.dp)` | 43.4% | 50.4% |\n| `panelSize(1600.dp, 900.dp)` | 46.4% | 50.3% |\n| `panelSize(3200.dp, 1800.dp)` | 46.4% | 50.4%（已封顶） |\n| `panelSize(3.6f, 3.6f, LengthUnit.Meters)` | 74.2% | 74.7% |\n| `panelSize(7.2f, 7.2f, LengthUnit.Meters)` | 74.2% | 74.7%（同样封顶） |\n\n结论：dp 与米两条路径都会被平台封顶，米制上限更大但仍不足满视场。\n\n## 已尝试\n\n1. **按米指定尺寸**（3.6 m / 7.2 m，与 `FullFieldPlane` 同一套几何）：覆盖从 46% 提升到 74%，仍不满。\n2. **3×2 拼接**（每块 1600×900 dp，间距 0.82 m / 0.62 m，挂在同一个锚定实体的子节点下）：截图里能拼满，但头显里仍是一块会随头部移动错位的矩形。子节点拿不到锚定的运行时变换（`FullFieldPlane` 里已有同样结论），面板实际留在世界原点附近，所以转头就露边。\n3. **锚定实体直接挂载**：改成把 `AttachmentPanelComponent` 直接设在 `AnchorEntity` 上（与 `FullFieldPlane` 的 `ModelComponent` 一致），目前代码就是这个状态——单块米制面板，比 dp 好，但仍只覆盖视场的一部分。\n\n## 待办方向\n\n- 用「每块面板一个独立锚定实体」的方式重新做拼接（而不是子节点），验证面板是否会真正跟随头部；间距按米给、超出视场边界，重叠处是同一块纯色，看不出接缝。\n- 校准截图 FOV 与显示 FOV 的差异（截图 5120×2880 可能只覆盖单眼的一部分视场），否则截图「铺满」不能代表头显里铺满；可用 `FullFieldPlane` 上的网格图案做角度标尺。\n- 若平台确实存在单块面板上限且无法拼接，考虑向 PICO 询问按眼全屏渲染（full-field stereo layer）的公开 API。\n\n## 影响范围\n\n只影响双目检测项（VR-01/VR-03/VR-04）。其余检测项与动态检测项不受影响。版本号保持 1.0.0，本问题不影响其余功能发布。\n"
+      }
+    },
+    {
+      "id": "commit-34cbbf087620611d769a8a94012de40d3b5ae81b",
+      "type": "commit",
+      "ts": "2026-12-12T20:04:54Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "34cbbf087620611d769a8a94012de40d3b5ae81b",
+        "message": "feat(release): 收尾 1.0.0 发布材料与签名\n\n- 面板改为 1200×720，底部留白加到 56 dp，修复按钮与警告文字被裁\n- 检测项数量文案统一模糊为「数十项」，新增检测不再需要同步商店物料\n- 生成真实分层启动图标，替换模板占位图并接入 3D/SDF 资源\n- 生成发布签名密钥、Base64 与签名说明，release 包已通过 apksigner 校验\n- 补充商店发布信息、隐私政策与真机截图抓取流程\n- 版本号 0.1.0 → 1.0.0\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 360,
+        "deletions": 108
+      }
+    },
+    {
+      "id": "commit-aa170b712aa39000b18b8513992b51eb6cffd041",
+      "type": "commit",
+      "ts": "2026-12-12T19:17:07Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "aa170b712aa39000b18b8513992b51eb6cffd041",
+        "message": "feat: 补齐翻帧交互与商店发布素材\n\n- 新增「上一帧」：状态只在本项内回退，不会跨项撤销已记录的结论；第一帧时按钮置灰。\n- 手柄：左右摇杆横推翻帧（带迟滞，一次推到底只翻一帧）；A 下一帧、X 标记异常；\n  B/Y 直接读按键状态退回上一级——PICO Stage 会吞掉 KEYCODE_BACK，实测到不了 Activity。\n- 系统返回仍由 LaunchActivity 注册 OnBackInvokedCallback，经 BackDispatch 转回场景。\n- 面板常驻启用手势：控制条收起后仍可左右拖动翻帧，向左下一帧、向右上一帧。\n- 新增 PICO Store 素材源码与文案：store/listing.{zh,en}.md、store/assets/*.html、\n  render.sh 用无头 Chrome 渲染并按商店规格导出 JPG/PNG 到 store-assets/（已忽略提交）。\n- 补充 ThumbstickStepper 与 Session.previous 单测，更新 README、AGENTS、CHANGELOG。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1865,
+        "deletions": 17
+      }
+    },
+    {
+      "id": "commit-82e04682fc4235721c6cee4aec836ce09efe297c",
+      "type": "commit",
+      "ts": "2026-12-12T18:20:25Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "82e04682fc4235721c6cee4aec836ce09efe297c",
+        "message": "feat(ux): 增加中英双语与静态画面安全保护\n\n- 检测项、帧名与页面文案改为中英成对，界面跟随系统语言\n- 目录页常驻烧屏警告；30 秒无操作停止检测，继续闲置则退出应用\n- 目录列表底部改为渐隐并补充留白，修复末尾文字与卡片贴边被裁切的观感\n- 关闭系统备份并移除模板备份配置，应用不写入任何持久化数据\n- 移除发布渠道相关内容，仓库文档不再预设上架平台\n- 补充文案中英齐全的单元测试\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 571,
+        "deletions": 271
+      }
+    },
+    {
+      "id": "commit-1f3cd0cb8497b0f559780f25c96114b169b8a4ca",
+      "type": "commit",
+      "ts": "2026-12-12T17:50:10Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "1f3cd0cb8497b0f559780f25c96114b169b8a4ca",
+        "message": "feat(check): 落地检测框架与 VR 交互，补齐工程文档\n\n- CheckCatalog 成为检测范围唯一真源，36 项检测（35 项可运行 + 结果报告）\n- 新增 FrameSpec / SessionState / NavCommand，检测逻辑与渲染解耦\n- 全屏渲染链路：相机锚定 ECS 平面承载纯色与图案，2D 面板承载目录、控制条与报告\n- 交互重设计：手柄、手势、视线、头部朝向汇入同一条导航命令\n- 删除临时的 Checker / SolidColorPanel / SolidColorFrame 及其测试\n- AGENTS.md 增补已验证的 SDK API 速查与新增检测项流程，README 改为产品口吻\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 2942,
+        "deletions": 440
+      }
+    },
+    {
+      "id": "commit-156d1994ba15a4a26482f63c8ca10b762ab99360",
+      "type": "commit",
+      "ts": "2026-12-12T16:34:34Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "156d1994ba15a4a26482f63c8ca10b762ab99360",
+        "message": "feat(check): 实现 PH-01 纯色循环\n\n用相机锚定的 ECS 平面铺满视场，右手柄 A 翻帧、左手柄 X 标记异常，\n提示条 2 秒后自动隐藏，不遮住待检像素。\n\n模型必须直接挂在锚定实体上：挂成子节点拿不到锚定的运行时变换，\n画面会留在场景原点。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 380,
+        "deletions": 13
+      }
+    },
+    {
+      "id": "commit-6f629771de4367de9f4b7db8d4bf61205ea3a09f",
+      "type": "commit",
+      "ts": "2026-12-12T16:02:16Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "feat",
+      "data": {
+        "sha": "6f629771de4367de9f4b7db8d4bf61205ea3a09f",
+        "message": "feat(stage): 改用 stage 模板重生成，检测清单扩到 30+ 项\n\nplanar 窗口容器只能覆盖窗口那块区域，检测不到面板边缘。换成官方 stage\n模板后，DefaultStage + stage.style=3（Full 沉浸）会让画面铺满整个视场。\n\n- 重新生成工程：DefaultStage / stage.id / stage.style / stage.immersion\n- 检测项从 8 项扩到 30+ 项，分基础画面、色彩亮度、缺陷均匀性、动态、\n  VR 特有五组；新增单眼、双眼对齐、色差、畸变、甜点区、纱窗效应、\n  融合压力、瞳距适配等头显专有项\n- 版权头统一为 Copyright The PixelLens Contributors，LICENSE 同步\n- 测试口径简化：只测纯函数，不逐项写用例\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 266,
+        "deletions": 190
+      }
+    },
+    {
+      "id": "commit-5300c63831c085734611ee502a45f2559bd1254a",
+      "type": "commit",
+      "ts": "2026-12-12T15:52:22Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "5300c63831c085734611ee502a45f2559bd1254a",
+        "message": "docs: 重构为面向用户的 README，合并工程文档\n\n- README 改成产品说明：能查什么、怎么用、支持设备、隐私，去掉开发计划与技术细节\n- 删除 docs/，检测口径与架构约束并入 AGENTS.md，环境与发布流程并入 CONTRIBUTING.md\n- 源文件补 Copyright 头，提交模板要求 Signed-off-by\n- pico-cli 生成物（.claude/skills、.pico-env.json、CLAUDE.md）纳入 gitignore\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 327,
+        "deletions": 691
+      }
+    },
+    {
+      "id": "commit-836ff8b4c40f176cec61faaa486c569370d255c0",
+      "type": "commit",
+      "ts": "2026-12-12T15:42:38Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "fix",
+      "data": {
+        "sha": "836ff8b4c40f176cec61faaa486c569370d255c0",
+        "message": "fix(content): 修复 HomePage 注释导致的编译失败\n\nKotlin 的块注释可以嵌套，KDoc 里写的 `content/panel/*.kt` 打开了新一层注释，\n使外层注释未闭合，HomePage 无法解析。\n\n顺带记录 2026-12-12 的真机验证结果：\n- assembleDebug 通过（JDK 21 + AGP 8.13.2 + SDK 35）\n- PICO Space Pro 上容器 PixelLensMain 创建于 2160×1280，无崩溃\n- screencap 抓不到 Spatial 画面，已写进开发文档\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+        "additions": 43,
+        "deletions": 11
+      }
+    },
+    {
+      "id": "commit-0441681a7cef6aa67cc879ee6ceee1852c7cc23f",
+      "type": "commit",
+      "ts": "2026-12-12T15:03:49Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "chore",
+      "data": {
+        "sha": "0441681a7cef6aa67cc879ee6ceee1852c7cc23f",
+        "message": "chore: 初始化 PixelLens 工程骨架\n\n由 pico-cli 的 planar 模板生成后改名，补齐文档、CI 与发布流程。\n\n- namespace/applicationId: com.mrniu.pixellens\n- 版本号与包名集中到 gradle.properties\n- 签名从 keystore.properties 读取，CI 由 secrets 还原\n- CI: 单测 + lint + assembleDebug；v* tag 触发 release\n- docs: 产品、检测项、架构、环境、上架、路线图",
+        "additions": 1882,
+        "deletions": 0
+      }
+    }
+  ]
+}
