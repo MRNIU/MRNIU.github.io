@@ -2,6 +2,135 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "comment-MRNIU/PixelLens-1-0",
+      "type": "issue_comment",
+      "ts": "2026-12-13T04:57:53Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": null,
+      "data": {
+        "issueNumber": 1,
+        "issueTitle": "双目检测画面无法铺满视场（StereoImage 面板尺寸有上限）",
+        "body": "已在 [e4c6c0e](https://github.com/MRNIU/PixelLens/commit/e4c6c0e) 修复并合入 `main`。VR-01、VR-03、VR-04 的交替黑白场现在由相机锚定的全视场检测面绘制，材质按眼选色，消除了原先受 SpatialUI 面板尺寸限制的矩形边缘。\n\n- PICO 模拟器分别选取左右眼视口。VR-01 左白帧的左、右眼白色面积占比为 100% / 0%，右白帧为 0% / 100%。偏航 25° 后，亮眼仍覆盖整个视口。\n- PICO B3110 真机佩戴验收了 VR-01 的两帧。两眼黑白交换正确，转头未见矩形黑边。\n\n这两项验证覆盖了本 issue 报告的逐眼遮罩和转头露边问题。[main CI 已通过](https://github.com/MRNIU/PixelLens/actions/runs/49068805566)。"
+      }
+    },
+    {
+      "id": "commit-b7ebef4e96db659d4b378782abdff994a915416c",
+      "type": "commit",
+      "ts": "2026-12-13T04:52:35Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "b7ebef4e96db659d4b378782abdff994a915416c",
+        "message": "docs(render): 同步单眼遮罩的覆盖范围与材质构建方法\n\n更新应用说明、商店文案和变更记录，标明交替黑白场覆盖整个视场，\n融合与瞳距检查使用中央标记。开发指南补充材质源的打包命令以及\n与 Android Studio 升级一致的构建工具版本。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 32,
+        "deletions": 35
+      }
+    },
+    {
+      "id": "commit-e4c6c0e07624603988f25ea0f6f19249b0438022",
+      "type": "commit",
+      "ts": "2026-12-13T04:52:29Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "fix",
+      "data": {
+        "sha": "e4c6c0e07624603988f25ea0f6f19249b0438022",
+        "message": "fix(render): 用满视场逐眼材质修复单眼遮罩\n\nSpatial 面板有尺寸上限，VR-01、VR-03 和 VR-04 的亮眼原先只能看到中央矩形。\n改在相机锚定的检测面上按 Camera Index 选色，用单个参数同步交换两眼黑白。\n保留中央融合和瞳距标记的面板路径，增加帧路由回归断言，并提交可重编的材质源。\n\n模拟器两帧的亮眼均铺满视口，偏航 25 度亦然。PICO B3110 佩戴验收确认\n两帧逐眼正确，转头未见矩形黑边。\n\nFixes #1\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 161,
+        "deletions": 25
+      }
+    },
+    {
+      "id": "commit-cb052b06b1ca8795bf2af544013ccc1994afd48c",
+      "type": "commit",
+      "ts": "2026-12-13T04:45:36Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": null,
+      "data": {
+        "sha": "cb052b06b1ca8795bf2af544013ccc1994afd48c",
+        "message": "build(android): 同步 Android Studio 升级后的构建工具链\n\n升级到 AGP 9.5.3、Gradle 9.6.0 与 Kotlin 插件 2.2.10，保留 Studio 迁移生成的兼容配置。用 Gradle wrapper 任务更新启动脚本及 wrapper JAR。\n\nCI 和发布签名校验使用 Build Tools 36.0.0。JDK 21 上的单测、Lint、Debug 与 Release 构建均通过，Spatial SDK 仍使用 6.3.4。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 219,
+        "deletions": 151
+      }
+    },
+    {
+      "id": "commit-195e82ea042cac1f3160acb050dbcc80634ce5c8",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:51Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "195e82ea042cac1f3160acb050dbcc80634ce5c8",
+        "message": "docs(dev): 记录 Android Studio 的 PICO 模拟器运行流程\n\n说明 PICO AVD 的创建、已安装版本的启动方法和 Studio Run 目标选择。多设备连接时按 ADB serial 定向部署和采集。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 47,
+        "deletions": 9
+      }
+    },
+    {
+      "id": "commit-047b9e096ec282fa86e0accb5e864934dfb0811a",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:51Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "047b9e096ec282fa86e0accb5e864934dfb0811a",
+        "message": "docs(store): 对齐发行权限与报告截图说明\n\n按合并清单说明 AndroidX 应用私有广播权限，并标明报告改版后需要更新的商店截图。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 21,
+        "deletions": 14
+      }
+    },
+    {
+      "id": "commit-eb08b43c2eaf29035333bda3dacc7753380f8370",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:51Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "eb08b43c2eaf29035333bda3dacc7753380f8370",
+        "message": "docs(check): 对齐检测口径、交互和报告说明\n\n同步检测项的实际画面、应用帧率指标及分眼面板的覆盖范围。说明单项重测、空闲退出、备注和分段截图的行为。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 114,
+        "deletions": 97
+      }
+    },
+    {
+      "id": "commit-6d140ddbc4bc4bef548b07c5063f781d99bdc02e",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:50Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "fix",
+      "data": {
+        "sha": "6d140ddbc4bc4bef548b07c5063f781d99bdc02e",
+        "message": "fix(ci): 将手动发布的版本名传给 Gradle\n\n把工作流输入作为单个 Gradle 属性参数传入。留空或由标签触发时沿用工程版本名。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 8,
+        "deletions": 1
+      }
+    },
+    {
+      "id": "commit-370299ca120daa13fe642e2a0744a6e02e5c31d4",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:50Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "fix",
+      "data": {
+        "sha": "370299ca120daa13fe642e2a0744a6e02e5c31d4",
+        "message": "fix(build): 将 Compose 预览工具限定在调试构建\n\nRelease 合并清单不再包含 PreviewActivity，调试构建继续提供预览工具。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1,
+        "deletions": 1
+      }
+    },
+    {
+      "id": "commit-64938426a902a60b4eaa82e99223cf0c8d037e00",
+      "type": "commit",
+      "ts": "2026-12-13T04:35:50Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "fix",
+      "data": {
+        "sha": "64938426a902a60b4eaa82e99223cf0c8d037e00",
+        "message": "fix(check): 修正检测画面、输入时序与结果记录\n\n在画面提交后再接受翻帧和标记，明确纹理与材质的所有权。修正灰阶、解析力和分眼靶标在视场内的布局。\n\n把组合按键和明确的浏览操作接入同一导航流程。报告累计单项结果，保留异常帧、退出原因与用户备注。\n\n通过 34 项 JVM 测试、Android Lint 和 Debug/Release 构建。在 PICO 模拟器和头显验证画面提交、返回及空闲退出等路径。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 861,
+        "deletions": 577
+      }
+    },
+    {
       "id": "ai-roast-2026-12-07",
       "type": "ai_roast",
       "ts": "2026-12-13T00:00:00Z",
@@ -9,10 +138,10 @@
       "semantic": null,
       "data": {
         "weekRange": "2026-12-07 ~ 2026-12-13",
-        "content": "MRNIU/PixelLens 这周直接上演 10 个 feat、0 个 review 的单人发布冲刺，从双语保护一路 feat 到 1.0.0 签名，版本号倒是先毕业了。结果唯一一个 issue 还是双目检测画面铺不满视场，说明发布素材比 StereoImage 面板更懂铺满。下周建议给 git push 也加个静态画面安全保护。",
-        "status": "draft",
+        "content": "MRNIU/PixelLens 这周 19 个 commit 全都直推主干， 0 PR、0 review，堪称一人 VR 流水线的极致样本； feat 是主旋律，但实际一半是 docs 在反复“对齐”口径，另一半是 fix 修完单眼遮罩后 issue 里还在说双目画面铺不满视场。建议下次把“同步”“对齐”类 commit 合并成 1 个，并让那个 StereoImage 面板尺寸上限和你的满视场材质先开个正式 PR 对线一下，而不是靠 19 条提交记录证明自己很忙。",
+        "status": "final",
         "stats": {
-          "totalCommits": 10,
+          "totalCommits": 19,
           "topRepo": "MRNIU/PixelLens"
         }
       }
