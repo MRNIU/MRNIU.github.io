@@ -2,6 +2,451 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "ai-roast-2026-12-14",
+      "type": "ai_roast",
+      "ts": "2026-12-20T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "weekRange": "2026-12-14 ~ 2026-12-20",
+        "content": "TruckLuck 这周 24 个 commit 一路 feat/docs/build 直接推上 main， 0 个 PR、0 个 review，真是“大运临头”式发布节奏； PixelLens 从上周 19 个 commit 缩到 3 个发布动作，还出现 1.1.0 (2) 这种版本号也要返工的痕迹。 ssXue/mks-odrive-mini-firmware 用 4 个 issue 精准点名 SPI 阻塞、DBC 位宽与 CAN DLC 校验，但 0 个 commit、0 个 PR，开单不修； EHAPower/devcontainers 两个 fix 延续上周 ARM64 带 TriCore 工具链的路线，算本周唯一在跟构建机正面对线的项目。",
+        "status": "draft",
+        "stats": {
+          "totalCommits": 29,
+          "topRepo": "MRNIU/TruckLuck"
+        }
+      }
+    },
+    {
+      "id": "commit-b19f82db27697c7984ff57f2dac3dfad2579d630",
+      "type": "commit",
+      "ts": "2026-12-15T01:44:54Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "b19f82db27697c7984ff57f2dac3dfad2579d630",
+        "message": "docs(release): 更新 1.1.0 变更记录和中英文商店文案\n\n说明单眼遮罩、灰阶对照、控制条与逐项报告的变化。\n发布手册同步版本字段、开发者和发行商信息，以及各商店的隐私政策地址。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 37,
+        "deletions": 39
+      }
+    },
+    {
+      "id": "commit-39e736db1003ae33f01b512a78bccdde6f8fdf43",
+      "type": "commit",
+      "ts": "2026-12-15T01:44:54Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "chore",
+      "data": {
+        "sha": "39e736db1003ae33f01b512a78bccdde6f8fdf43",
+        "message": "chore(release): 将 PixelLens 版本升至 1.1.0 (2)\n\n沿用 1.0.0 的包名和发布证书。新版本包含逐眼满视场白场、检测图案修正、\n输入时序改进和可添加备注的累计报告。\n\n35 项单测通过，Lint 无错误，签名包已在 PICO 模拟器覆盖安装并完成单项检测。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 2,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "commit-cc0e45ee18ded17b5cc20c98d099ba366f76cff3",
+      "type": "commit",
+      "ts": "2026-12-15T01:44:54Z",
+      "repo": "MRNIU/PixelLens",
+      "semantic": "docs",
+      "data": {
+        "sha": "cc0e45ee18ded17b5cc20c98d099ba366f76cff3",
+        "message": "docs(privacy): 明确 PixelLens 开发者与发行商为 NZHNB\n\n中英文隐私政策采用 PICO 商店登记的应用名、主体和联系邮箱。\n按实际使用情况说明操作输入、显示模式、检测记录、备注的用途和保留时间，\n以及用户通过头显系统保存截图时的数据归属。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 36,
+        "deletions": 38
+      }
+    },
+    {
+      "id": "commit-03ef7c62cead417bd2c3cb9c19af004cd902ac33",
+      "type": "commit",
+      "ts": "2026-12-14T12:09:05Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "03ef7c62cead417bd2c3cb9c19af004cd902ac33",
+        "message": "docs: 补充双画风截图、协议兼容和开发版验收步骤\n\n标明开发版与原候选包的边界，记录素材来源、两端不同画风和碎片物理的复现方法。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 35,
+        "deletions": 11
+      }
+    },
+    {
+      "id": "commit-e4ebcddf92a939cfb3d923a055efbac51cd570ff",
+      "type": "commit",
+      "ts": "2026-12-14T12:09:05Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "e4ebcddf92a939cfb3d923a055efbac51cd570ff",
+        "message": "feat(scene): 用 PICO 刚体模拟撞击碎片和月面低重力\n\n物理世界在舞台中保持静止，碎片渲染随道路平移。减弱腾空时关闭碎片，结果不回写回合。已在模拟器观察地面回弹与月面下落差异。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 117,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-01c8f6afdc3bfd0aff68e2ea999d0dd7ec681370",
+      "type": "commit",
+      "ts": "2026-12-14T12:09:05Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "01c8f6afdc3bfd0aff68e2ea999d0dd7ec681370",
+        "message": "feat(content): 扩展双画风道路、车库与角色并支持联机选择\n\n按画风加载车队并按需切换路段和人物。保留原车流类别、速度与计分，增加新车型的命中、避让和重开测试。协议升至第 3 版，双方独立选择画风，拒绝协议 2。随包记录模型和贴图来源。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 240,
+        "deletions": 53
+      }
+    },
+    {
+      "id": "issue-4-ssXue/mks-odrive-mini-firmware",
+      "type": "issue",
+      "ts": "2026-12-14T11:48:48Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": null,
+      "data": {
+        "number": 4,
+        "title": "SPI 仲裁器的阻塞 transfer 忽略 timeout_ms，DMA 不回调时后续请求一直等待",
+        "state": "open",
+        "body": "MINI 0.5.7（`548bbe3`）的 [transfer 接口说明](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/Drivers/STM32/stm32_spi_arbiter.hpp#L61-L80)约定总线忙时最多等待指定超时。[实现](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/Drivers/STM32/stm32_spi_arbiter.cpp#L73-L96)忽略了 `timeout_ms`，循环只检查完成回调有没有写入结果。[DRV8301 读寄存器](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/Drivers/DRV8301/drv8301.cpp#L140-L152)调用此接口时传入 1000 ms。\n\n### 使用现有假 HAL 复现\n\n复用 [SPI 仲裁器测试的 Fixture](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/Tests/spi_arbiter/test.cpp#L1-L63)。在独立宿主用例中保留该文件的头文件、假 HAL 和 Fixture，将原先断言失败的 `osDelay` 替换为以下模拟计时函数，使用下列 `main`。\n\n```cpp\nstatic unsigned elapsed_ms = 0;\nvoid osDelay(unsigned ms) {\n    elapsed_ms += ms;\n    assert(elapsed_ms <= 2000);  // 仅作测试上限，避免用例挂死\n}\n\nint main() {\n    Fixture f;\n    Fixture::Transfer busy, pending;\n    f.enqueue(busy);  // 假 HAL 接受第一笔 DMA，不投递完成或错误中断\n    bool ok = f.arbiter.transfer(pending.task.config, pending.task.ncs_gpio,\n                                 pending.buf, nullptr, 1, 1000);\n    assert(!ok);\n    assert(elapsed_ms <= 1001);\n}\n```\n\n模拟累计等待到 2001 ms 时，第二笔请求仍未返回，DMA 启动次数为 1。第一笔直接用阻塞调用、启动成功后没有完成回调时也会一直等待。仅做了宿主故障注入，未判断实板上丢失中断的发生频率。\n\n### 预期与建议\n\n至少应让排队等待受传入超时约束，并明确已启动的传输如何处理超时。当前 `SpiTask` 和回调结果都在调用者栈上，超时直接返回会留下失效引用。建议同时验证超时请求已退出队列、迟到中断不会访问已返回的调用栈，以及后续传输可正常完成。\n"
+      }
+    },
+    {
+      "id": "issue-3-ssXue/mks-odrive-mini-firmware",
+      "type": "issue",
+      "ts": "2026-12-14T11:48:33Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": null,
+      "data": {
+        "number": 3,
+        "title": "配套 DBC 将 64 位 Motor_Error 定义为 32 位，UNBALANCED_PHASES 被解码为 0",
+        "state": "open",
+        "body": "MINI 0.5.7（`548bbe3`）的 [Get_Motor_Error 回调](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/communication/can/can_simple.cpp#L240-L250)发送 64 位错误字，但 [DBC 生成器](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/create_can_dbc.py#L47-L49)只定义了低 32 位。[CAN 测试](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/odrive/tests/can_test.py#L18-L22)也使用 32 位格式 `I`。\n\n### 最小复现\n\n在仓库根目录、已安装 `cantools` 的 Python 环境运行即可，无需硬件。\n\n```python\nimport cantools\n\ndb = cantools.database.load_file(\"tools/odrive-cansimple.dbc\")\nmsg = db.get_message_by_frame_id(0x023)  # 节点 1，命令 0x003\npayload = bytes.fromhex(\"00 00 00 00 08 00 00 00\")\ndecoded = msg.decode(payload, decode_choices=False)\nprint(decoded)\nassert decoded[\"Motor_Error\"] == 0x800000000\n```\n\n实际输出为 `{'Motor_Error': 0}`，断言失败。预期保留第 35 位，对应 [MOTOR_ERROR_UNBALANCED_PHASES](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/odrive/enums.py#L140)，[电机标定代码](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/MotorControl/motor.cpp#L462-L467)会设置该错误。这里丢失的是具体的电机故障字，心跳中的错误标志仍可独立存在。\n\n建议将生成器的 `Motor_Error` 信号改为 64 位无符号小端，重新生成 DBC，并同步 CAN 测试的解包格式。建议覆盖仅高位、仅低位、高低位同时置位和零值。\n"
+      }
+    },
+    {
+      "id": "issue-2-ssXue/mks-odrive-mini-firmware",
+      "type": "issue",
+      "ts": "2026-12-14T11:48:18Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": null,
+      "data": {
+        "number": 2,
+        "title": "CANSimple Set_Limits 未校验 DLC、RTR 和非有限值，4 字节旧帧也会改写电流限",
+        "state": "open",
+        "body": "MINI 0.5.7（`548bbe3`）的 [Set_Limits 定义](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/create_can_dbc.py#L117-L122)要求 8 字节数据帧，前后分别为速度限和电流限两个 float32。[接收回调](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/communication/can/can_simple.cpp#L389-L392)无条件读取并写入两个值。\n\n### 宿主复现\n\n用假 CAN 总线捕获 `CANSimple::init()` 注册的接收回调。节点 1，标准帧 ID `0x02F`，初始电流限 64 A。按顺序向回调提交下表中的帧，检查 `axis.motor_.config_.current_lim`。浮点数按小端编码。\n\n| 输入 | 实际结果 |\n| --- | --- |\n| DLC 8，速度限 2.345678，电流限 12 | 电流限变为 12 A |\n| DLC 4，只含速度限 2.345678，模拟接收缓冲区尾部清零 | 电流限从 12 A 变成 0 A |\n| DLC 8，速度限 2.345678，电流限 NaN | 电流限变成 NaN |\n\n短帧缺少的 4 字节不属于有效载荷，实际写入值取决于缓冲区尾部内容。代码也没有排除 RTR。以上只复现了配置写入，未上板测量相电流。\n\n仓库内的 [CAN 测试定义](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/odrive/tests/can_test.py#L30-L33)仍将 `0x00F` 编为单个 float，[用例](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/tools/odrive/tests/can_test.py#L255-L257)只检查速度限，会漏掉电流限被改写的情况。\n\n### 建议与回归判据\n\n- 先校验完整帧和两个限值，再写入。拒绝 RTR、长度错误、非有限和超出允许范围的值，拒绝时两项均保留原值。可复用[现有帧检查](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/communication/can/can_helpers.hpp#L49-L65)。\n- 如果需要兼容旧版 4 字节命令，请明确规定只更新速度限，保留原电流限。\n- 将正常用例改为发送两个 float 并读回两项，另测短帧、RTR、NaN 和无穷值。\n"
+      }
+    },
+    {
+      "id": "issue-1-ssXue/mks-odrive-mini-firmware",
+      "type": "issue",
+      "ts": "2026-12-14T11:48:00Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": null,
+      "data": {
+        "number": 1,
+        "title": "CANSimple 0x009 在首次闭环前上报零速，编码器停更后仍可重复发送旧值",
+        "state": "open",
+        "body": "在 MINI 0.5.7（`548bbe3`）上，`Get_Encoder_Estimates` 的周期发送和 RTR 应答都读取控制器输入端口。上电后尚未进入闭环时，即使 axis0 编码器已经有非零估计值，主站仍会收到全零帧。这会让主站把外力拖动误判为静止。\n\n### 宿主复现\n\n使用实际的 `can_simple.cpp`、`InputPort` 和 `OutputPort`，以假轴、模拟时钟和内存 CAN 总线捕获发送帧。未连接实板。\n\n1. 设 axis0 为 Idle，节点 1，反馈源为本轴编码器，`encoder_rate_ms = 1`。给编码器输出端口赋值 2 turn、3 turn/s，保留控制器输入端口的上电初态。\n2. 调用 `CANSimple::init()`，推进时钟后调用 `service_stack()`，记录标准帧 `0x029`。再按闭环启动逻辑连接位置和速度输入端口，推进时钟并再次采集。\n3. 对两个编码器输出端口调用 `reset()`，本周期不写入新估计值，再采集一次。\n\n| 条件 | CAN 位置（turn） | CAN 速度（turn/s） |\n| --- | ---: | ---: |\n| 首次闭环前，编码器已有输出 | 0 | 0 |\n| 输入端口接到同一编码器后 | 2 | 3 |\n| 输出端口已重置，未更新 | 2 | 3 |\n\n第三行模拟的是估计器未产出新样本，未测量真实传感器断线后的时序。\n\n### 代码位置与建议\n\n- [CAN 发送回调](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/communication/can/can_simple.cpp#L308-L319)使用 `any().value_or(0.0f)`。[端口实现](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/MotorControl/component.hpp#L93-L105)中 `any()` 忽略样本年龄。\n- [闭环启动](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/MotorControl/axis.cpp#L284-L302)才连接反馈源。[控制循环](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/MotorControl/main.cpp#L433-L439)每周期重置编码器输出，遇到 [SPI 通信错误](https://github.com/ssXue/mks-odrive-mini-firmware/blob/548bbe38c7495154b761bfbde3090f9b8bf3a5f3/Firmware/MotorControl/encoder.cpp#L783-L789)时可能提前返回。\n\n建议让 Idle 下的 CAN 估计也读取所选编码器，并保留负载编码器选择。请明确没有有效新样本时的上报策略，让主站能区分静止和反馈停更。建议为首次闭环前、闭环后、停更和恢复分别覆盖周期发送与 RTR 查询。\n"
+      }
+    },
+    {
+      "id": "commit-da9ff5c58d5d031621a100a65b7fb92db3533e2c",
+      "type": "commit",
+      "ts": "2026-12-14T11:19:43Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "da9ff5c58d5d031621a100a65b7fb92db3533e2c",
+        "message": "docs(store): 整理商店登记资料、双语文案和发布密钥配置说明\n\n按后台字段拆分文案，补充权限用途、地区资质、分级事实和双语审核步骤。区分原始截图、排版详情图与本地签名材料，说明四项 Actions Secrets 的取值来源与触发范围。\n\n已检查文案长度、相对链接、素材规格及交付包内容。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 230,
+        "deletions": 12
+      }
+    },
+    {
+      "id": "commit-8c88dcb782a8bf6db9119f4fab82d3480dd51a58",
+      "type": "commit",
+      "ts": "2026-12-14T11:19:43Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": null,
+      "data": {
+        "sha": "8c88dcb782a8bf6db9119f4fab82d3480dd51a58",
+        "message": "build(store): 从游戏截图生成双语详情图与宣传海报\n\n按版本定位中英文原始截图，从 APK 图标资源复制图层，并用 Chromium 和 FFmpeg 导出商店用图。\n\n已生成两种语言各六张详情图与两种比例的海报，检查尺寸并验证缺图时终止。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 109,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-b793cd4ad2e8ce7a4ae9ca9e612ef00363a4dbab",
+      "type": "commit",
+      "ts": "2026-12-14T11:06:06Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "b793cd4ad2e8ce7a4ae9ca9e612ef00363a4dbab",
+        "message": "docs: 更新 0.2.0 试玩截图与发布验收记录\n\n用正式签名包的模拟器截图更新试玩说明，记录变道时序、双人协议和断局限制。\n\n分列初轮与本轮性能样本、签名验证、升级与跨语言对战结果，明确真机和商店待验收项。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 65,
+        "deletions": 18
+      }
+    },
+    {
+      "id": "commit-b7fbd2b9b48e19b72eed67ad8354ea1d524a9704",
+      "type": "commit",
+      "ts": "2026-12-14T11:06:06Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "b7fbd2b9b48e19b72eed67ad8354ea1d524a9704",
+        "message": "docs(store): 准备双语商店宣传图和隐私说明\n\n补齐横版、方版宣传图与双语简介，说明本地成绩保留与删除方式、局域网明文交换的数据及项目反馈渠道。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 52,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "commit-860c03425af1468860cd74ec1fb572989bdcd108",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": null,
+      "data": {
+        "sha": "860c03425af1468860cd74ec1fb572989bdcd108",
+        "message": "build(release): 准备 0.2.0 并校验标签与签名产物\n\n从 Gradle 属性读取版本 0.2.0（2）和应用标识。发布前拒绝不一致的标签和缺失的签名参数，执行单测、Lint、APK 对齐检查与验签，限定发布产物为签名包。\n\n已验证本地签名构建、证书身份和两台 PICO 模拟器独立安装。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 25,
+        "deletions": 8
+      }
+    },
+    {
+      "id": "commit-b3e7569544a077d1e4367d0b59d7b674afd052a5",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "b3e7569544a077d1e4367d0b59d7b674afd052a5",
+        "message": "feat(brand): 接入重卡分层图标与兼容图标\n\n按空间启动器模板声明前景、背景及对应的距离场，圆形图标复用分层资源。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 19,
+        "deletions": 18
+      }
+    },
+    {
+      "id": "commit-dd7ffdbeba81f2d1c9ce97b738cb9203aa133001",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "dd7ffdbeba81f2d1c9ce97b738cb9203aa133001",
+        "message": "feat(scene): 完善四条道路的反光标记和路面明暗\n\n沿用各路段的原有材质和模型坐标。补充道钉、路侧轮廓标和路肩斜纹，用顶点颜色表现自然投影、路灯暖光和隧道冷光。\n\n在 PICO 模拟器中检查四个路段的前景、车道线与光照过渡。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 0,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-7aa297e5881bcf1eee4e4da27a852acb175ea1f5",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "7aa297e5881bcf1eee4e4da27a852acb175ea1f5",
+        "message": "feat(scene): 在被撞车道呈现火花抛散\n\n以被撞玩家而非车身中心定位火花，双人胜者观察对手的撞击。按时间计算上抛和扩散，减弱腾空时关闭火花。复用站立视点及未变化的对手姿态。\n\n用超宽车、双人胜者和减弱腾空用例验证特效位置与显示边界。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 73,
+        "deletions": 11
+      }
+    },
+    {
+      "id": "commit-9cc5d2fa14621679749b254ea07d7b992c785389",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "perf",
+      "data": {
+        "sha": "9cc5d2fa14621679749b254ea07d7b992c785389",
+        "message": "perf(scene): 跳过重复的车辆变换与音源更新\n\n复用车身和前灯的可见状态。纵向位置静止时不重复写入车轮旋转，发动机播放速率只在变化时更新。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 32,
+        "deletions": 8
+      }
+    },
+    {
+      "id": "commit-8b035c91066b87a2544e10e1798a2f54248724f2",
+      "type": "commit",
+      "ts": "2026-12-14T11:02:03Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "perf",
+      "data": {
+        "sha": "8b035c91066b87a2544e10e1798a2f54248724f2",
+        "message": "perf(ui): 复用限时腾空路牌并突出危险车道\n\n保留倒计时和返回键，在腾空时禁用换道与暂停控件。用白色横杠辅助识别来车，复用同一波内未变化的计分牌快照和语言对象。\n\n覆盖倒计时、提示变化、腾空锁定及落地重生，避免重复创建整套路牌控件。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 92,
+        "deletions": 20
+      }
+    },
+    {
+      "id": "commit-196980bc5ca15b733f0a8333a8e9bfcf7b1126da",
+      "type": "commit",
+      "ts": "2026-12-14T11:00:08Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "fix",
+      "data": {
+        "sha": "196980bc5ca15b733f0a8333a8e9bfcf7b1126da",
+        "message": "fix(game): 进入后台时立即暂停避让或退出房间\n\n由主线程在生命周期回调中处理暂停与退房。仅在前台驱动帧循环，恢复时清除积压的输入并重新建立时钟基准。模拟器休眠后房间端口拒绝连接。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 41,
+        "deletions": 31
+      }
+    },
+    {
+      "id": "commit-962235925e8e09400bb987a19d67eadb7ecf3040",
+      "type": "commit",
+      "ts": "2026-12-14T11:00:08Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "fix",
+      "data": {
+        "sha": "962235925e8e09400bb987a19d67eadb7ecf3040",
+        "message": "fix(core): 为三档难度保留完整的变道过程\n\n变道车成为首车后才横移，统一转向灯时序和车道插值的边界。固定种子验证最短间隔、车距和每条安全车道的可达性。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 40,
+        "deletions": 5
+      }
+    },
+    {
+      "id": "commit-222676bd1d849d6c536fc8b27c43ef10a09685a3",
+      "type": "commit",
+      "ts": "2026-12-14T11:00:08Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "fix",
+      "data": {
+        "sha": "222676bd1d849d6c536fc8b27c43ef10a09685a3",
+        "message": "fix(lan): 允许连续发帧并在双端核对后结算\n\n协议 2 以有界队列保留 TCP 回执顺序，限制最多 10 个未确认的判定帧。客机在主线程核对末帧，等待房主确认后再保存，断线和无效输入回房间页。\n\n增加超时、满窗、旧协议、错误帧、未确认断局和同端口重建测试。对战双方需同步更新。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 277,
+        "deletions": 27
+      }
+    },
+    {
+      "id": "commit-452a319fc2a5ef47b5eaa044e6b4f0676d6541ff",
+      "type": "commit",
+      "ts": "2026-12-14T09:57:02Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "452a319fc2a5ef47b5eaa044e6b4f0676d6541ff",
+        "message": "docs: 更新六种玩法、双人复现步骤与真机验收清单\n\n在首页用五张 PICO 模拟器截图展示开局、避让、撞飞、选车和双人对战。\n说明各模式目标、擦肩倍率、路牌提示、角色预览和本机成绩的保存范围。\n\n补充固定车流的换道顺序与预期分数、限时落地边界、双模拟器端口转发\n及清理步骤。记录网络权限、明文直连和成绩不上传的约束，将手柄、\n音效、双眼舒适度和两台头显的 Wi-Fi 对战保留为真机验收项。\n\n同步工程约定、未发布变更和中英文商店简介。已检查 44 个本地链接\n及锚点，应用版本保持 0.1.0。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 126,
+        "deletions": 37
+      }
+    },
+    {
+      "id": "commit-be8c4354dd96c3d9d256ba7eede9d0422e0a8b68",
+      "type": "commit",
+      "ts": "2026-12-14T09:56:49Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "be8c4354dd96c3d9d256ba7eede9d0422e0a8b68",
+        "message": "feat(game): 接入六种玩法、第一人称场景与本机成绩\n\n让 Round 按车头抵达时刻统一判定整波车流，跨阶段的时间余量继续\n推进下一波或飞行动画。无尽、闯关、限时和极限支持最后 350 毫秒\n擦肩连击，倍率上限为五倍。限时碰撞扣分后重生，倒计时在飞行中\n归零时等到落地再结算。大运按八波内选中的撞击距离计分。\n\n从 GameStage 分离菜单、房间与结算流程。中英文路牌可预览路段、\n车型和角色，支持三档难度、暂停、重开以及音效和振动开关。用同一\n倒计时驱动来车位置和预警，保留头显朝向。减弱腾空只改变视点位移\n与火花效果，飞行成绩保持一致。\n\n仅建房或加入时使用新增的 INTERNET 权限。双方按相同的种子和\n房主帧推进，分别计算本人躲过的车辆，胜者计入最后一波。末帧传输\n完成后再显示结算并开放重玩，断线或中途返回不累计本局成绩。\n\n将分模式最高分、总局数、躲过车辆、最长连击、最远飞行和对战胜场\n存入应用私有目录，关闭系统备份并排除云备份与设备迁移。历史成绩\n不参与联网交换。\n\n本地 32 项 JVM 测试全部通过，Lint 0 错误、6 条警告，Debug 构建成功。\nPICO 6.3.1 模拟器验证六种模式、限时落地、双人胜负与平局。客机首波\n避让得 1 分，强制停止再启动后保留 1 局、1 辆、1 胜和最高分 1。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1543,
+        "deletions": 279
+      }
+    },
+    {
+      "id": "commit-e55e8cbca816aa1b208170db10f0c2e08afacb86",
+      "type": "commit",
+      "ts": "2026-12-14T09:56:14Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "e55e8cbca816aa1b208170db10f0c2e08afacb86",
+        "message": "feat(lan): 建立双人房间并同步车道输入与判定时间\n\n通过 TCP 41786 在可信局域网直连。地址输入限私网 IPv4 和模拟器\n使用的回环地址，建房生成四位房间码。双方先校验协议版本和房间码，\n再交换角色、房主规则和随机种子，保留各自的音效与视点选项。\n\n房主发送每次判定前的双方车道、经过时间和末帧标记，客机回复换道\n输入。将阻塞操作放在工作线程，用有界队列限制预排帧数，离开房间\n时关闭监听和连接。传输不加密，协议不包含历史成绩或头显姿态。\n\nJVM 回环测试覆盖非法地址、房间码错误、规则与角色交换、换道和\n末帧确认。双模拟器通过 ADB 转发完成连接，实际 Wi-Fi 延迟待验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 274,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-ca314df830fa529b201050d5992602e2c85fa3f4",
+      "type": "commit",
+      "ts": "2026-12-14T09:55:43Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "ca314df830fa529b201050d5992602e2c85fa3f4",
+        "message": "feat(scene): 加入原创 GLB 模型、车辆复用与五种音效\n\n提供山间国道、斜拉桥高速、隧道和城市夜路，配套四种车辆、\n三种角色、车灯光束与撞击火花。将 GLB 和 WAV 标为二进制文件，\n随应用打包，单机无需下载额外资源。\n\nFleet 按车型加载模型，根据同屏车辆数量复用实例。递归克隆车辆\n子节点并共享材质，保留并排同款车的独立车轮和转向灯。用行驶位置\n及轮胎半径计算转角，按路段切换前灯，退出时由场景根实体统一释放。\n\n集成后在 PICO 6.3.1 模拟器检查车型、路段、角色预览与并排重卡，\n确认第二辆车能读取车轮和灯光节点。模拟器关闭音频，听感待真机验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 98,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-05470608163a39e23693bfb72dd89214ac75b3b5",
+      "type": "commit",
+      "ts": "2026-12-14T09:55:29Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "05470608163a39e23693bfb72dd89214ac75b3b5",
+        "message": "feat(core): 按车型、难度和关卡生成可避让的三车道车流\n\n用同一波车辆描述车速、到达间隔、占用车道和转向过程，供判定、\n路牌预警和场景渲染共用。每波最多占两条车道，超宽车占相邻两道。\n变道车提前打灯，驶入目标车道后按最终位置判定。\n\n为三关分别定义 6、8、10 波固定路线，随机车流允许注入种子。\n从上一波任一安全车道出发，换一道至少留出 1100 毫秒，横跨两道\n至少留出 1650 毫秒，让玩家有时间将摇杆回中再推。\n\n固定种子测试覆盖模式、难度、车型和关卡组合，检查空道可达性、\n车距、转向灯时序与超宽车占道。相关 JVM 测试已通过。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 181,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-257bf6e601705884d4e3d04a750318050b6edb9a",
+      "type": "commit",
+      "ts": "2026-12-14T08:02:22Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "257bf6e601705884d4e3d04a750318050b6edb9a",
+        "message": "docs: 更新仓库首页与第一人称试玩指南\n\n展示开局、换道与撞飞三张 PICO 模拟器截图，说明当前验证范围。\n提供操作、CI 测试包、本地构建和问题反馈入口，区分现有玩法与后续计划。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 32,
+        "deletions": 13
+      }
+    },
+    {
+      "id": "commit-69d018fc3193c184f99b67f9437dc944c3ae6c4b",
+      "type": "commit",
+      "ts": "2026-12-14T08:02:02Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "fix",
+      "data": {
+        "sha": "69d018fc3193c184f99b67f9437dc944c3ae6c4b",
+        "message": "fix(ci): 在 ARM64 构建机上为 TriCore GCC 注册 AMD64 执行支持\n\nGitHub Actions 运行 49238751015 在 ARM64 镜像的 TriCore 工具链\n检查处失败。下载包校验已通过，执行 tricore-elf-gcc -dumpmachine\n时报 Exec format error。AMD64 任务随后被取消，多架构发布跳过。\n该步骤发生在 Lustre 工具检查之前。\n\n82cf105 将 Linux x86-64 版 TriCore GCC 加入 ARM64 镜像，并安装\namd64 动态库。原生 ARM64 runner 仍缺少执行 x86-64 程序的支持。\n本地 Docker 宿主已有兼容层，因此本地验证没能暴露这一差异。\n\n仅在 arm64 任务中用 docker/setup-qemu-action 注册 amd64 支持，\n再初始化 Buildx。两个架构仍由各自的原生 runner 构建，保留工具链\n校验、Lustre 检查和双架构发布条件。同步说明宿主运行要求，\n发布的镜像不携带 runner 的模拟器注册状态。\n\n验证\n- actionlint .github/workflows/build.yml 和 git diff --check 通过。\n- Linux arm64 下确认 TriCore GCC 为 x86-64 ELF，用 qemu-x86_64\n  运行同一条 -dumpmachine 检查，返回 tricore-elf。\n- 原生 GitHub runner 上的注册、完整构建和发布由本次推送触发。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 10,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "commit-d7bf0bee06ea86de78db2027e59666134abd9eea",
+      "type": "commit",
+      "ts": "2026-12-14T07:58:27Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "docs",
+      "data": {
+        "sha": "d7bf0bee06ea86de78db2027e59666134abd9eea",
+        "message": "docs: 补充玩法、开发约定与发布指南\n\n记录第一人称操作方式、构建环境、模拟器部署和真机验收要点。\n将场景、车型、人物模型选择和多人游戏列为后续计划。\n提供贡献指南、问题模板、商店文案和发布检查清单。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 345,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-29d67326139ed1614c668540fa2701452ecd0dfe",
+      "type": "commit",
+      "ts": "2026-12-14T07:58:27Z",
+      "repo": "MRNIU/TruckLuck",
+      "semantic": "feat",
+      "data": {
+        "sha": "29d67326139ed1614c668540fa2701452ecd0dfe",
+        "message": "feat(game): 初始化第一人称国道避让游戏\n\n使用 PICO Full Stage 构建三车道国道场景，支持摇杆和路牌操作。\n将换道、撞飞落地、计分与重开纳入同一回合状态，并保留头显朝向跟踪。\n\n配置 Gradle Wrapper、Debug 验证和签名发布工作流，排除本地工具及签名文件。\n本地已通过 JVM 单元测试、Lint 和 Debug 构建。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1630,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-418f2b3d716a71ce617d9e6ff93d6fb2e49ac091",
+      "type": "commit",
+      "ts": "2026-12-14T07:51:01Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "fix",
+      "data": {
+        "sha": "418f2b3d716a71ce617d9e6ff93d6fb2e49ac091",
+        "message": "fix(image): 固定 Lustre 工具路径并在构建时检查可执行性\n\n使用方按 PATH 查找工具时，前置的旧工具目录会覆盖镜像预装的程序。\n在 Linux arm64 上曾因此选中经模拟运行的 x86_64 版 lv6，生成\ndrive_step 时崩溃。旧版 Z3 4.13.3 也无法通过固件仓库的版本检查。\n\n在最终镜像中用 LV6、KIND2 和 Z3 指向预装的 lv6、Kind 2 和\nPython 环境中的 Z3。登录和非登录命令都能继承这些默认值，调用方\n仍可显式覆盖。安装后逐个执行 --version，缺少程序或无法启动时\n立即中止构建。版本约束仍由使用方核对，未修改依赖版本和全局 PATH。\n\n验证\n- docker buildx build --platform linux/arm64 --output=type=cacheonly .\n  完整构建通过，输出 lv6 6.113.0、Kind 2 v3.0.0 和 Z3 5.4.1。\n- Linux arm64 开发环境中设置相同变量，再将旧工具目录置于 PATH\n  首位。固件仓库的 scripts/lustre.py generate 生成 28 个文件，\n  prove 验证 93 条规则全部成立且前提可达。\n- 在已有的 linux/amd64 验证镜像上运行新增 ENV 和 RUN 指令通过。\n  本地模拟的 AMD64 完整构建在 opam init 解压索引时中断，\n  tar 创建目录报 Function not implemented，未到达新增步骤。\n  原生 AMD64 完整构建由镜像工作流验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 10,
+        "deletions": 0
+      }
+    },
+    {
       "id": "comment-MRNIU/PixelLens-1-0",
       "type": "issue_comment",
       "ts": "2026-12-13T04:57:53Z",
