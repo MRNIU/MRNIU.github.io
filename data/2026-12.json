@@ -18,6 +18,292 @@
       }
     },
     {
+      "id": "commit-074e37bcf1bacece875a99f2f972fcbb49ff3b00",
+      "type": "commit",
+      "ts": "2026-12-16T01:42:03Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "docs",
+      "data": {
+        "sha": "074e37bcf1bacece875a99f2f972fcbb49ff3b00",
+        "message": "docs(tools): 区分 MINI 固件历史附件和双版本离线安装包\n\n固件发布时的 odrive-0.5.8-py3-none-any.whl 使用旧发行名，安装后\n会替换 odrive 0.5.1.post0 及其命令。仅核对固件版本或下载目录中\n的 0.5.8 字样，无法保证两套工具可以并存。\n\n将离线入口指向 odrive-eha-v0.5.8 的各平台 wheel，列出历史文件\n全名并链接两套工具共存的迁移步骤。同步修订 mks-fw-v0.5.8 发布\n说明中的安装、备份和 DFU 示例，明确重装主机工具无需刷机。\n\n核对了独立工具发行页与迁移标题，原固件标签及七个附件的标识和\n校验摘要均保持不变。macOS ARM64 验证两个命令和 Fibre 导入通过。\n本次仅修正文档，不改固件或已发布软件包。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 4,
+        "deletions": 1
+      }
+    },
+    {
+      "id": "issue-8-ssXue/mks-odrive-mini-firmware",
+      "type": "issue",
+      "ts": "2026-12-16T00:59:39Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": null,
+      "data": {
+        "number": 8,
+        "title": "用 GitHub Actions 和 PyPI Trusted Publishing 自动发布 odrive-eha",
+        "state": "open",
+        "body": "## 目标\n\n推送 `odrive-eha-v<版本>` 标签后，复用五个平台已通过测试的发行文件，通过 GitHub Actions 的 OIDC 身份向 PyPI 发布一次。固件标签和 Python 工具标签继续独立管理。\n\n## 已完成\n\n- [x] [odrive-eha 0.5.8](https://pypi.org/project/odrive-eha/0.5.8/) 已发布，支持与 `odrive==0.5.1.post0` 共存。保留现有版本和标签，无需重新发布。\n- [x] [现有工作流](https://github.com/ssXue/mks-odrive-mini-firmware/blob/main/.github/workflows/python-tools.yml) 已校验标签版本、构建并测试五个平台的 wheel，上传构建产物。Linux x86-64 任务同时提供一份 sdist。见 [0.5.8 标签构建](https://github.com/ssXue/mks-odrive-mini-firmware/actions/runs/49518000927)。\n- [x] 项目维护者已完成 [PyPI Trusted Publisher 配置](https://pypi.org/manage/project/odrive-eha/settings/publishing/)。后续工作流需使用以下绑定。\n\n| PyPI 字段 | 值 |\n| --- | --- |\n| Owner | `ssXue` |\n| Repository name | `mks-odrive-mini-firmware` |\n| Workflow name | `python-tools.yml` |\n| Environment name | `pypi` |\n\n## 待办\n\n### GitHub 仓库所有者\n\n- [ ] 在 [Settings → Environments](https://github.com/ssXue/mks-odrive-mini-firmware/settings/environments) 创建 `pypi`。\n- [ ] 在 Deployment branches and tags 中选择 Selected branches and tags，只添加类型为 **Tag** 的规则 `odrive-eha-v*`。为实现全自动发布，不启用 Required reviewers。无需添加 PyPI Token 或其他发布密钥。\n\n### CI 维护者\n\n- [ ] 在 `.github/workflows/python-tools.yml` 新增独立的 `publish` 任务，使用 `needs: wheel`，等待整个矩阵成功。仅在 `github.event_name == 'push' && startsWith(github.ref, 'refs/tags/odrive-eha-v')` 时执行。\n- [ ] 发布任务使用 `ubuntu-latest` 和 `environment: pypi`，仅该任务授予 `id-token: write`。构建任务保持只读。\n- [ ] 用 `actions/download-artifact@v8` 将本次运行的 `odrive-eha-*` 产物汇总到 `dist/`，设置 `merge-multiple: true`。直接发布测试过的文件，不重新构建。\n- [ ] 上传前核对包名和标签版本，确认 Linux x86-64、Linux ARM64、macOS Intel、macOS Apple Silicon、Windows x64 各有一个 wheel，另有一个 sdist。缺失、重复、版本不符或夹带额外文件时中止。\n- [ ] 使用 `pypa/gh-action-pypi-publish@release/v1` 通过 Trusted Publishing 发布，不传用户名、密码或长期令牌。\n\n## 验收\n\n- [ ] PR、推送到 `main`、手动运行及 `mks-fw-v*` 固件标签均不发布 Python 包。\n- [ ] 任一平台构建或测试失败、标签与 `tools/odrive_eha/__init__.py` 中的版本不一致、产物不完整时，均不向 PyPI 上传。\n- [ ] 下一个实际工具版本推送标签后，确认只有一个发布任务，PyPI 上出现预期的六个文件。记录 Actions 运行链接和 PyPI 版本页。\n- [ ] 从公开 PyPI 在干净环境中安装新版本和 `odrive==0.5.1.post0`，确认 `pip check`、两条命令的 `--version` 和同进程导入通过。\n\n方案草稿已通过 `actionlint`，本地模拟验证了六个文件齐全时放行、缺一个 wheel 或版本不符时拒绝。真实 OIDC 发布链路待下一次正式发布验证。\n\n可选后续工作是自动创建工具的 GitHub Release 并附上同一批产物和校验文件，保留固件为 Latest。此项不阻塞 PyPI 自动发布。\n\n参考 [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/) 和 [GitHub Environment 保护规则](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)。\n"
+      }
+    },
+    {
+      "id": "commit-5d5c1f07de466f627077263b7b995ecdb83054e3",
+      "type": "commit",
+      "ts": "2026-12-15T10:18:24Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "5d5c1f07de466f627077263b7b995ecdb83054e3",
+        "message": "fix(fibre): 显式实例化 Windows USB 收发端点以修复链接失败\n\nWindows x64 的 MinGW 构建在链接 odrive_eha_fibre.dll 时找不到\nReadResult 和 WriteResult 各自的 start_transfer 与 cancel_transfer。\n头文件内联的收发接口会被其他编译单元引用，模板实现仅在 USB\n传输源文件内可见。让该编译单元为两种端点明确生成实现。\n\nLinux ARM64 上重新编译成功，nm -C 可见四个实现，ldd -r 未报告\n未定义符号。Windows 回归由原生 runner 重新链接并加载 wheel。\n不改 USB 传输语义及 STM32 固件。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 5,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-b548b65790b2adb981212f725fd01e723eb8be99",
+      "type": "commit",
+      "ts": "2026-12-15T10:15:16Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "docs",
+      "data": {
+        "sha": "b548b65790b2adb981212f725fd01e723eb8be99",
+        "message": "docs(tools): 说明 MINI 和旧版工具的选择、安装与迁移\n\n在仓库入口、安装指南、故障诊断和 GUI 说明中区分两个包及命令，\n说明原 0.5.8 wheel 占用旧版命名空间，以及如何显式恢复历史 JSON。\n删除自动下载原厂固件和安装期间写入 udev 的过时说明，更新本地\nHEX、源码构建、测试目录和枚举文件的引用。\n\n本次仅更新使用说明，不修改固件发布物和历史发布记录。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 97,
+        "deletions": 267
+      }
+    },
+    {
+      "id": "commit-5010544d987fee7ba00a2e326896278bad89a482",
+      "type": "commit",
+      "ts": "2026-12-15T10:15:15Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "ci",
+      "data": {
+        "sha": "5010544d987fee7ba00a2e326896278bad89a482",
+        "message": "ci(tools): 在五个原生平台验证双版本安装和独立卸载\n\n用干净的虚拟环境分别先安装 odrive 0.5.1.post0 或本次 wheel，\n在仓库外检查命令、同进程两种导入顺序、原生 ABI、64 位错误枚举、\n安装文件交集和 pip check。卸载任一包后运行另一版，并验证损坏的\nMINI 包不借用旧 Fibre，不会在设备发现时永久等待。\n\n从源码分发包分别构建 Linux x86-64/ARM64、macOS x86-64/ARM64\n和 Windows x64 wheel。主分支和独立工具标签触发测试，标签必须与\n源码版本一致。只上传通过检查的构建产物，不在 CI 中保存发布凭据。\n\n本地 actionlint 和 Linux ARM64 双顺序测试通过。两种交互式 shell\n均能在无硬件条件下读出 0x800000000。其他系统由原生 runner 验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 217,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-99bc3eb54e37e4850bc181615ade1002276a94af",
+      "type": "commit",
+      "ts": "2026-12-15T10:14:59Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "feat",
+      "data": {
+        "sha": "99bc3eb54e37e4850bc181615ade1002276a94af",
+        "message": "feat(tools): 将 MINI 工具拆为可与旧版共存的 odrive-eha 0.5.8\n\n旧 wheel 与 odrive 0.5.1.post0 同名，脚本也共用 odrivetool。在同一\n解释器先 import odrive 再运行 MINI 脚本会报告旧版本，顶层 fibre\n还会随导入顺序变化。卸载其中一版会破坏另一版拥有的文件。\n\n发行 odrive-eha，使用独立的 odrive_eha 模块、私有 Fibre 和\nodrivetool-eha 入口。移除 sys.path 注入、旧命令和嵌套的发布脚本。\n修复 IPython 9 默认控制台启动以及可编辑安装找不到动态库的问题。\n分开临时备份名，继续支持显式 JSON 路径和重连后逐字段校验。\n仅在显式调用 udev-setup 时安装规则，遇到自定义内容拒绝覆盖。\n\n使用 scikit-build-core 和 CMake 从本仓源码生成平台专用的 USB 客户端。\n删除不可用的 LFS 指针和预编译依赖，运行时复用 libusb-package。\n工具版本只在包内维护。将固件版本生成移至 Firmware/version.py，\n保留原固件标签规则，同步枚举生成、固件构建、GUI 和测试调用方。\n\n原 DFU 无文件时会查找原厂固件，只有 EOF 的 HEX 也能进入擦除流程。\n改为在发现设备前读入并检查本地 HEX、地址范围和启动向量。\n依据 USB DFU 1.1 和 STM32 ROM 协议实现 MINI 所需的控制传输，\n移除许可说明不明确的 dfuse 模块。传输失败、取消或读回不符均以\n失败退出，不重复擦写。保留原有硬件版本检查和配置恢复流程。\n\n在 Linux ARM64 用 Python 3.12 从 sdist 构建 wheel，twine check --strict\n通过。17 项配置恢复、8 项 CLI 与模拟 USB 回归及 1 项 CAN DBC 测试\n通过。已发布 HEX 在模拟设备写入并校验 393216 字节。默认 v3.6-56V\n固件构建通过，枚举重新生成无差异。未写入实板或执行电机动作。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 929,
+        "deletions": 1399
+      }
+    },
+    {
+      "id": "commit-2a187d38c6959fc52170d1480bd20203157cb07d",
+      "type": "commit",
+      "ts": "2026-12-15T09:58:50Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "fix",
+      "data": {
+        "sha": "2a187d38c6959fc52170d1480bd20203157cb07d",
+        "message": "fix(image): 补齐 ehatool 工作台测试用的 httpx\n\n缺少 httpx 会导致 Web 测试模块跳过。在预置 Python 环境保留 pytest 和 httpx2，增加 httpx 并在构建时验证三者均可导入。开发容器独立环境中按相同依赖安装、导入和 uv pip check 均通过。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 3,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "commit-3a2793df3ca327de9e64c7a9657b1cd51548402e",
+      "type": "commit",
+      "ts": "2026-12-15T07:19:45Z",
+      "repo": "EHAPower/devcontainers",
+      "semantic": "fix",
+      "data": {
+        "sha": "3a2793df3ca327de9e64c7a9657b1cd51548402e",
+        "message": "fix(image): 为 ehatool 命令行预装 Pydantic\n\n固件产品矩阵直接从源码运行 ehatool。命令行注册子命令时会加载\n请求模型，缺少 Pydantic 时四个型号均在 SIL 阶跃开始前退出。\n\n在默认 Python 环境预装与 ehatool 声明一致的 pydantic>=2.0，\n使产品测试可离线运行，保持固件 CI 步骤不变。\n\n本地构建 Linux arm64 镜像，在断网容器中使用 eha-firmware\n的 f1be4c614 构建四个型号的 eha_sil，执行 ctest -L '^axis_sil$'\n共 12 项通过。Linux amd64 仅验证二进制依赖解析。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1,
+        "deletions": 1
+      }
+    },
+    {
+      "id": "commit-6497278492b05b4b1711050a83a1cf13038fb62c",
+      "type": "commit",
+      "ts": "2026-12-15T06:17:47Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "chore",
+      "data": {
+        "sha": "6497278492b05b4b1711050a83a1cf13038fb62c",
+        "message": "chore(release): 发布 MKS ODrive MINI 0.5.8\n\n将合并 #5、#6、#7 后的变更归入 0.5.8，更新下载链接和配套\nPython wheel 的安装命令。固件和工具从同一发布标签取得版本。\n同步修改 DBC 生成器与发布文件的 VERSION，避免重新生成时回退到\n0.5.7，保留 Motor_Error 的 64 位定义。\n\n本版修复 SPI 阻塞传输等待总线时可能超出预算的问题，避免超时\n清理打断其他客户端的 DMA。CANSimple 在 Idle 中也能读取负载\n编码器，缺少新鲜样本或绝对编码器 PLL 尚未收敛时暂停上报，\n避免启动和通信故障恢复时发出虚假速度。主站需处理反馈超时。\n\nSet_Limits 仅在 8 字节数据帧同时提供有限且非负的速度限和\n电流限时更新两项，拒绝旧的 4 字节请求及无效值。\n\n重新生成 DBC 后仅版本行变化。make -C Firmware test-dbc 和\n配置恢复测试 test_config_restore.py 的 17 个用例均通过。\n未在物理 CAN 总线上抓帧验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 5,
+        "deletions": 5
+      }
+    },
+    {
+      "id": "commit-ba82a6068eae2ab531167a30c96d82ec4decf142",
+      "type": "commit",
+      "ts": "2026-12-15T06:06:20Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "merge",
+      "data": {
+        "sha": "ba82a6068eae2ab531167a30c96d82ec4decf142",
+        "message": "Merge pull request #7 from MRNIU/fix/mini-can-pll-feedback\n\nfix(can): 避开绝对编码器的 PLL 启动瞬态，接入 MINI 宿主回归并补齐发布说明",
+        "additions": 179,
+        "deletions": 26
+      }
+    },
+    {
+      "id": "pr-7-ssXue/mks-odrive-mini-firmware",
+      "type": "pull_request",
+      "ts": "2026-12-15T05:58:10Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "number": 7,
+        "title": "fix(can): 避开绝对编码器的 PLL 启动瞬态，接入 MINI 宿主回归并补齐发布说明",
+        "state": "merged",
+        "body": "跟进 [#5 的四项反馈](https://github.com/ssXue/mks-odrive-mini-firmware/pull/5#issuecomment-7723773899)。基于已合入 #6 的 `main`，只含本次后续改动。\n\n### 静止时的速度尖峰\n\n用 QEMU Cortex-M4 运行固件的 `Encoder::update()`、CANSimple 查询回调和周期服务，替换时钟、角度输入和 CAN 发送出口。轴处于 Idle，节点号 1，8 kHz、16384 CPR、带宽 1000 rad/s。每拍查询 `0x029`，每 1 ms 检查周期帧。\n\n| 输入 | 原版第 7 拍速度峰值 | 原版第 1 ms 周期帧 | 修复后首个可用样本 |\n| --- | ---: | ---: | --- |\n| 启动后角度保持 4096 | 94.28 turn/s | 93.94 turn/s | 第 160 拍，0 turn/s |\n| 漏采 480 拍、清错后角度保持 12287 | 188.52 turn/s | 187.84 turn/s | 第 160 拍，0 turn/s |\n\n角度从初值或旧位置跳变时，PLL 的有限输出仍有瞬态。原版到第 80 拍还分别有 0.22 和 0.44 turn/s。选择 20 个 PLL 时间常数作为 CAN 等待窗口。按每个实际消费的新角度累计当拍的带宽乘采样周期，避免在线调高带宽时给旧样本多计时间。\n\n- 启动和 `ABS_SPI_COM_FAIL` 后，选中的绝对 SPI 编码器在窗口结束前跳过周期帧，查询也无回包。主站等首帧要为窗口和周期调度预留时间。默认约 20 ms，500 rad/s 约 40 ms。\n- 单次漏采只跳过当拍，不重启窗口。无感与非 SPI 反馈不增加等待。没有用零值代替未知速度，也没有更改 PLL、位置计数和故障阈值。两次对照各 160 拍的内部位置和速度与原版逐拍相同。\n- 窗口只用于滤除启动和通信故障恢复时的上报瞬态。它不判断机械静止，也不改变控制器或 Fibre 读到的估计。\n\n### 测试与说明\n\n- `CONFIG_DOCTEST=true` 时，Tup 独立编译、运行 CANSimple 和 SPI 仲裁器测试，优先使用各自的测试头文件。Makefile 在重新生成 DBC 之前检查随仓文件，支持单独执行 `make -C Firmware test-dbc`。开发依赖列出 `cantools==38.0.2`。\n- 在 `CHANGELOG.md` 的 Unreleased 小节补上 MINI 反馈、双限值、64 位错误字和已合入的阻塞 SPI 超时修复。协议说明改用 Fibre 的 `enable_vel_limit` 开关，并区分独立的超速和转矩模式限速。\n- Linux、Arm GCC 14.2.1、`v3.6-56V`，在干净目录生成并执行 Tup 构建脚本。32 个 doctest、两套独立程序和 DBC 测试通过。CANSimple 的 `-DNDEBUG`、ASan 和 UBSan 版本通过。去掉上报判断时断言失败，临时把 DBC 改回 32 位时检查在重新生成前失败。\n- QEMU 另覆盖在线改带宽、运动跨零、单拍漏采、AMS 校验和异常恢复、持续失联、负载编码器选择、双限值和 64 位错误字。\n\n未在物理 CAN 总线上抓帧，未重新刷板或执行电机运动。模拟结果不反映实板 CAN 线程实际启动时间。\n"
+      }
+    },
+    {
+      "id": "commit-413a6142c6b00b2d787e827767b52661a34f7bea",
+      "type": "commit",
+      "ts": "2026-12-15T05:57:33Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "docs",
+      "data": {
+        "sha": "413a6142c6b00b2d787e827767b52661a34f7bea",
+        "message": "docs(can): 补齐 MINI 未发布变更和首帧等待、限速开关说明\n\n在独立的 Unreleased 小节记录 Idle 负载编码器反馈、缺样跳帧、\n绝对 SPI 编码器启动与故障后的等待、Set Limits 整帧校验以及\nMotor_Error 64 位 DBC 更新，并记录已合入的阻塞 SPI 超时修复。\n保留已发布的 0.5.7 说明，明确 CAN 变化尚未经过物理总线抓帧。\n\n在协议说明里给出带宽与等待时间的关系、默认 160 个有效角度\n和单拍漏采的区别，方便主站为首帧预留时间。控制器的\nenable_vel_limit 直接控制速度设定值限幅，因此用 Fibre 开关\n替换原先的无穷大建议。超速检查和转矩模式限速有独立开关。\n\n核对 controller.cpp 的限幅、超速及转矩控制分支，按 QEMU 中\n1000 和 500 rad/s 的上报边界检查文档示例。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 43,
+        "deletions": 5
+      }
+    },
+    {
+      "id": "commit-45b4382edd480b1ecf050cf95fa2dbafa1e06aa9",
+      "type": "commit",
+      "ts": "2026-12-15T05:57:14Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "45b4382edd480b1ecf050cf95fa2dbafa1e06aa9",
+        "message": "fix(can): 绝对编码器启动和通信故障恢复时等待 PLL 收敛再上报\n\n在 QEMU Cortex-M4 上运行 MINI 的 Encoder::update、CANSimple 周期\n服务和查询入口。8 kHz、16384 CPR、带宽 1000 rad/s，输入恒定\n角度 4096，旧版第 7 拍上报 94.28 turn/s。漏采 480 拍后清错，\n把角度换成 12287 并保持不变，恢复第 7 拍上报 188.52 turn/s。\n两次第 80 拍仍分别有 0.22 和 0.44 turn/s，等待几拍不足以避开\n这个瞬态。\n\n绝对角度与 PLL 初值之间的差被估算成速度。#5 让 Idle 可以读取\n选中的编码器，首个有效角度虽然是新样本，得到的有限估计仍处于\n瞬态。给每个绝对 SPI 编码器单独累计 20 个 PLL 时间常数，仅对\n控制循环实际消费的新角度计入当拍生效的带宽和采样周期。直接用\n新带宽乘历史样本数会在运行中调高带宽时过早放行。\n\n启动和 ABS_SPI_COM_FAIL 重新开始累计。窗口内周期发送和查询\n都静默。默认带宽下第 160 个有效角度可用，带宽减半需要 320 个。\n孤立漏采仅跳过当拍，IRQ 到达本身不使旧估计生效。保持原有 PLL\n输出、位置计数、SPI 错误判定和控制器接线，非 SPI 和无感反馈\n不增加等待。\n\nv3.6-56V 交叉构建通过。宿主 CANSimple 断言在 -DNDEBUG 和\nASan/UBSan 下通过，去掉判断后反例按预期失败。QEMU 对照两段\n各 160 拍的内部位置和速度均与旧版逐拍一致，前 159 拍不发帧，\n第 160 拍的静止速度均为零。另覆盖在线切换带宽、运动跨零、\n单次漏采、AMS 异常回复和持续故障。未做物理 CAN 抓帧或电机测试。\n\nRefs #5\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 86,
+        "deletions": 19
+      }
+    },
+    {
+      "id": "commit-dfce9876c25518859dd6e97206c35135727d657b",
+      "type": "commit",
+      "ts": "2026-12-15T05:56:31Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "test",
+      "data": {
+        "sha": "dfce9876c25518859dd6e97206c35135727d657b",
+        "message": "test(firmware): 让 CONFIG_DOCTEST 执行 CANSimple、SPI 仲裁与 DBC 回归\n\nTests/*.cpp 不递归，两个子目录各自有 main 和替代硬件头文件。\n旧规则只运行顶层 doctest，CANSimple 和 SPI 仲裁器的断言即使\n失效也不会让构建失败。单独编译时定义 NDEBUG 还会移除 assert\n里面的初始化和服务调用。\n\n给两个可执行文件各自的 Tup 编译和运行规则，保留假头文件的\n搜索顺序并启用断言。CANSimple 的两个编译单元共用测试头文件，\n直接传 -DNDEBUG 也会执行断言。SPI 测试沿用 #6 的断言处理。\n\nDBC 在 Firmware 目录外，给 Makefile 增加 test-dbc 目标，在\nCONFIG_DOCTEST=true 时先检查随仓文件，再执行会重新生成 DBC\n的 all 目标。把生成和测试所用的 cantools 38.0.2 列入开发依赖，\n在测试说明中区分宿主检查与硬件台架。不修改 odrive 的运行依赖。\n\n干净目录下用 tup generate 生成并执行构建脚本，32 个 doctest\n和两套独立程序通过。make -C Firmware test-dbc 通过。在临时副本\n把 Motor_Error 缩回 32 位，启用测试的 make 在生成步骤前报告\n24 个失败。关闭测试时 make -n 不包含该前置检查。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 50,
+        "deletions": 2
+      }
+    },
+    {
+      "id": "commit-d90e6b37ec1bae12697d35475de2479536f4ca97",
+      "type": "commit",
+      "ts": "2026-12-15T05:34:57Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "merge",
+      "data": {
+        "sha": "d90e6b37ec1bae12697d35475de2479536f4ca97",
+        "message": "Merge pull request #6 from MRNIU/fix/mini-spi-blocking-timeout\n\nfix(spi): 限制阻塞请求的总线等待和收发时间，避免超时后遗留 DMA 引用",
+        "additions": 224,
+        "deletions": 32
+      }
+    },
+    {
+      "id": "pr-6-ssXue/mks-odrive-mini-firmware",
+      "type": "pull_request",
+      "ts": "2026-12-15T05:33:34Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "number": 6,
+        "title": "fix(spi): 限制阻塞请求的总线等待和收发时间，避免超时后遗留 DMA 引用",
+        "state": "merged",
+        "body": "Fixes #4\n\n### 问题与复现\n\nDRV8301 寄存器访问向 `transfer()` 传入 1000 ms。原实现把栈上的任务和回调结果交给 DMA，随后只检查回调有没有写入结果。用 #4 的假 HAL 挂起第一笔 DMA，排队的阻塞调用等到模拟 2001 ms 仍未返回。让阻塞调用自己启动第一笔 DMA、再扣住回调，同样能复现。直接让等待循环超时退出会留下已经失效的任务或缓冲区。\n\n### 改动与边界\n\n- 阻塞调用在 CMSIS 线程内等异步队列和 IRQ 处理都空闲，再占用仲裁器。等待和配置消耗的时间从同一预算扣除，剩余时间交给 STM32 HAL 同步收发。现有 DRV8301 调用每次传一个 16 位字。\n- 阻塞请求不再加入 DMA 队列。同步收发时保持中断可用，结束后释放片选和缓冲区引用，失败时清理残留数据并标记下一笔重新初始化。期间入队的异步任务随后继续执行。\n- 编码器仍用异步 DMA。等待超时不会撤销别人的 DMA。若异步总线一直繁忙，阻塞调用会返回失败。这个改动不负责恢复永久丢失中断的异步任务。\n- 0 不启动收发，`HAL_MAX_DELAY` 表示无限等待。有限超时依赖 HAL tick 正常运行。同步轮询占用调用线程，调度和清理可能延迟实际返回。\n\n### 验证\n\n在 `Firmware` 目录运行宿主回归，覆盖计时回绕、迟到回调、片选释放、超时后继续处理同配置 DMA、错误清理和嵌套中断。\n\n```sh\ng++ -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Werror -ITests/spi_arbiter Tests/spi_arbiter/test.cpp -o Tests/spi_arbiter.exe\n./Tests/spi_arbiter.exe\n```\n\n- 上述用例与 ASan、UBSan 版本均通过。假 HAL 的两个 1000 ms 超时用例均按预算返回。\n- Arm GCC 14.2.1 交叉构建 `v3.6-56V` 通过。QEMU Cortex-M4 运行镜像中的仲裁器与 STM32 HAL，以内存替代 SPI/GPIO 寄存器并推进模拟时钟。正常 TX、双向收发、零预算、总线忙、TXE 缺失、RXNE 缺失和 BSY 持续置位共 7 个场景通过，后四项均在模拟 5 ms 返回失败。\n\n未做实板 SPI 故障注入或电机测试。\n"
+      }
+    },
+    {
+      "id": "commit-8fac653ccbed2793ffe82bb6dad681643e91c93d",
+      "type": "commit",
+      "ts": "2026-12-15T05:32:40Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "8fac653ccbed2793ffe82bb6dad681643e91c93d",
+        "message": "fix(spi): 让阻塞传输在等总线和收发时共用超时预算\n\n在假 HAL 中让第一笔 DMA 启动后不产生完成或错误中断，再用\nDRV8301 的 1000 ms 超时发起阻塞读。原实现在模拟 2001 ms 时仍在\nosDelay(1) 循环。把阻塞请求作为第一笔传输也能复现。原实现把\nSpiTask 和回调结果放在调用栈上，直接退出等待会让迟到的 DMA\n或回调访问已经返回的调用者。\n\n阻塞线程只在异步队列和 IRQ 处理都空闲时占用仲裁器。等待期间\n用 HAL tick 无符号差值计时，配置后把剩余时间交给 HAL 同步收发。\n不把阻塞请求排入 DMA 队列，退出时释放片选和 HAL 缓冲区引用。\n失败后停用 SPI、清理残留接收数据，下一笔传输重新初始化。\n等总线超时不会撤销其他客户端仍持有的 DMA 任务。\n\n现有 DRV8301 单字访问改为开中断轮询，编码器仍走异步 DMA。\n若异步请求持续占用总线，阻塞调用可能超时。0 不启动 I/O，\nHAL_MAX_DELAY 沿用 HAL 无限等待语义。有限超时需要 HAL tick\n正常推进，线程调度及清理时间不包含在硬实时返回保证内。\n\n用 g++ C++17 在 -DNDEBUG 及 ASan/UBSan 下运行 SPI 宿主回归，\n覆盖丢回调、迟到完成、计时回绕、配置耗时、超时后再传输、\n嵌套 IRQ、错误清理与回调重入。v3.6-56V 交叉构建通过。\n在 QEMU Cortex-M4 中运行该镜像的仲裁器和 STM32 HAL，模拟寄存器\n与时钟，验证正常收发、TXE/RXNE 缺失、BSY 卡住、总线忙和零超时。\n未做实板 SPI 故障注入。\n\nRefs #4\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 224,
+        "deletions": 32
+      }
+    },
+    {
+      "id": "commit-b8fe696b90a92303f1b6940cff71dbd8508ce050",
+      "type": "commit",
+      "ts": "2026-12-15T04:33:41Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "b8fe696b90a92303f1b6940cff71dbd8508ce050",
+        "message": "fix(can): 绝对编码器未取得新 SPI 角度时暂停发送测速\n\n在 MINI 0.5.7 上让绝对编码器启动后一直收不到有效角度，按 8 kHz\n运行 Encoder::update()。首次采样诊断仍是 0xffffffff，但节点 1\n的 0x029 周期帧和 RTR 应答已返回全零。先送入连续变化的角度再\n中断采样，速度估计也会衰减到零。SPI 错误率从零开始时，直到\n连续漏采的第 411 个周期才触发原有通信故障。\n\n前一个补丁检查了估计端口在本周期是否有输出。漏采期间 PLL 仍用\n上一角度更新端口，所以 present() 和有限值检查都能通过。现在\n在编码器消费 SPI 结果时记录本次是否漏采。即使下一个 SPI 中断\n已经完成，也要等控制循环实际使用新角度才能恢复上报。\n\nIdle 取所选负载编码器。闭环与回零期间按实际连接的位置、速度\n端口核对同一个来源，防止配置先于接线变化，或拿另一轴的采样\n状态作判断。无感模式沿用估计器，实测零速正常发送。周期发送\n和查询走同一判断，单次漏采也可能少一帧，主站需要处理超时。\n不改变控制环、SPI 故障阈值、帧布局、原始计数查询或持久化格式。\n\n宿主 CANSimple 回归先复现旧实现误发，再覆盖缺样、零值恢复、\n负载选择、接线不一致、回零和无感。CAN、AMS 与计数相关测试\n17 项、213 个断言通过。Arm GNU 14.2.1 构建 v3.6-56V 通过。\n用 QEMU Cortex-M4 执行镜像中的编码器更新、CAN 订阅回调和\n周期调度，以内存模拟外设和发送出口。冷启动和持续漏采均停止\n上报，恢复采样后重新发送，故障锁存保持。24 组测速及 11 组\nAMS 收数场景通过，包括奇偶校验、清错应答丢弃和传输失败。\n\n实板 USB DFU 写入后读回核对，应用一致、参数扇区未变，376 项\n配置一致。空闲采样可见编码器更新，无新增错误。未在物理总线\n抓取 CAN 帧，未拔除传感器或使能电机。\n\nRefs #1\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 63,
+        "deletions": 12
+      }
+    },
+    {
+      "id": "commit-f05f006c704e0464eff95c6735b27bcc7c160fec",
+      "type": "commit",
+      "ts": "2026-12-15T04:33:41Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "f05f006c704e0464eff95c6735b27bcc7c160fec",
+        "message": "fix(can): 校验 Set_Limits 整帧后同时更新速度限与电流限\n\n节点 1 收到 0x02F 时，原回调无条件读取两个 float32。先写入\n2.5 turn/s 和 12 A，再发送仅含速度限的四字节旧命令，接收缓冲区\n尾部的零会把电流限改成 0 A。RTR、NaN 和无穷值也能改写配置。\n两套 Python CAN 测试仍声明单个 float，原台架用例只检查速度限。\n\n按 DBC 的八字节布局复用现有数据帧及有限值校验，拒绝 RTR、\n非八字节载荷和任一负值。两项都合法才在同一临界区写入，保留\n零限值。未改变严格看门狗的喂狗条件，也未修改 Fibre 配置入口。\n依赖旧四字节命令的主站需要同时给出两个限值。通过正无穷禁用\n速度限制仍可经 Fibre 配置，CAN 不再接受该值。\n\n同步 Python 命令表，台架用例逐帧读回两项并在结束时还原配置。\n宿主通过 CANSimple 注册的接收回调复现原短帧覆盖问题，修复后\n覆盖 DLC 0 至 9、RTR、两个字段分别出现 NaN、正负无穷和负值、\n合法双限值及零值。检查两份命令表的 <ff 布局，原 CAN 单测\n5 项、66 个断言通过，v3.6-56V 默认配置交叉构建通过。未上板。\n\nFixes #2\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 91,
+        "deletions": 12
+      }
+    },
+    {
+      "id": "commit-461f88026f4dc9320781d36b8927879f0ac615df",
+      "type": "commit",
+      "ts": "2026-12-15T04:33:41Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "461f88026f4dc9320781d36b8927879f0ac615df",
+        "message": "fix(can): 首次闭环前读取负载编码器，缺失估计时停止上报旧值\n\n节点 1 的编码器在 Idle 已有 2 turn、3 turn/s 时，原 0x029 回调\n仍从尚未接线的控制器输入读到 0、0。闭环后若编码器本周期提前\n返回，any() 又会取到上一份输出。主站仅凭新到的帧无法区分\n真实静止、匀速和估计停更。\n\nIdle 按 load_encoder_axis 选择本次启动实际采样的编码器。闭环和\n回零已使能时沿用控制器已连接的反馈源，避免配置改写后提前切换。\n无感模式保留零位置约定。控制中断在一次迭代中重置并更新端口，\nCAN 任务在同一临界区读取两个 present()，退出临界区后再编码发送。\n\n当来源不可用、估计缺项或数值非有限时，跳过本次周期发送且不\n应答查询。按正常周期检查下一份估计，避免把缺样当成邮箱拥塞\n反复重试。有效的零速仍然发送，帧格式与原始计数查询保持不变。\n有效性取决于最近一次控制迭代的估计输出，单次 SPI 漏采时估计器\n仍可能产生新值。\n\n新增宿主用例，使用实际 CANSimple 分派、周期调度与输入输出端口，\n以替身提供硬件和时钟。原回调在无估计时仍发帧，修复后周期与\nRTR 均通过首次闭环前、负载选择、320 次停更、部分输出、零速\n恢复及非有限值检查。v3.6-56V 的 CANSimple 单元交叉编译通过。\n尚未测量实际传感器断开时序。\n\nFixes #1\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 265,
+        "deletions": 7
+      }
+    },
+    {
+      "id": "commit-fd1e56616954c4f993c451c1b4dabbbc92a39e24",
+      "type": "commit",
+      "ts": "2026-12-15T04:33:41Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "sha": "fd1e56616954c4f993c451c1b4dabbbc92a39e24",
+        "message": "fix(tools): 保留 CANSimple 电机错误字的全部 64 位\n\nGet_Motor_Error (0x003) 已经发送 8 字节无符号小端错误字。生成器\n只声明了 32 位，两套 CAN 测试也用 <I 截取前四字节。节点 1 返回\n00 00 00 00 08 00 00 00 时，UNBALANCED_PHASES (bit 35) 因而\n显示为 0。高低位组合故障也只剩下低位。\n\n将 Motor_Error 的信号宽度改为 64 位并重新生成 8 个节点的 DBC。\n两个测试客户端统一按 <Q 解包，在 CAN 台架用例中与 Fibre 的\nmotor.error 对照。保留既有帧 ID、长度、字节序和心跳标志。\n\n在 tools 目录用 cantools 38.0.2 运行 python create_can_dbc.py 和\npython test_can_dbc.py。8 个节点均通过零值、低位、bit 35、组合位\n和 bit 63 的编码及解码检查。宿主验证了两份测试命令表，未跑实板。\n\nFixes #3\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 35,
+        "deletions": 11
+      }
+    },
+    {
+      "id": "pr-5-ssXue/mks-odrive-mini-firmware",
+      "type": "pull_request",
+      "ts": "2026-12-15T03:05:52Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "fix",
+      "data": {
+        "number": 5,
+        "title": "fix(can): 修复 MINI 编码器反馈、双限值写入和 64 位电机错误解码",
+        "state": "merged",
+        "body": "## 修复内容\n\n本 PR 基于 MINI 0.5.7（`548bbe3`），共四个提交。CAN 标识符和载荷布局保持不变。\n\n| 问题 | 复现条件 | 修复后的行为 |\n| --- | --- | --- |\n| #1 · `0x009` 编码器估计 | 首次闭环前控制器输入端口尚未连接，或控制迭代重置端口后没有写入新估计 | Idle 直接读已启用的负载编码器。闭环与回零已使能时读实际接线。两个估计在同一临界区取出，缺项或非有限时跳过周期帧并对查询保持静默。有效零速正常发送。 |\n| #1 · SPI 漏采 | 首个有效角度到达前或连续漏采时，PLL 仍可能用保持的角度生成有限的零速 | 只在最近一次控制循环实际采用了新角度时发布绝对 SPI 编码器估计。按位置与速度端口确认当前使用的是同一个编码器，下一次 SPI 中断不会使旧估计重新有效。 |\n| #2 · `0x00F` 双限值 | 旧版四字节命令的缓冲区尾部被当作电流限，RTR 和非有限值也能写入 | 只接受八字节数据帧，两个 float32 都须有限且非负。校验通过后同时更新速度限和电流限，否则保留两项原值。 |\n| #3 · `0x003` 电机错误 | 节点 1 返回 `00 00 00 00 08 00 00 00`，原 DBC 和测试客户端将 bit 35 解成零 | 生成器与 8 个节点的 DBC 改为无符号 64 位小端，两个 Python 测试客户端按 `<Q` 解包。 |\n\n## 对主站的影响\n\n- 对缺失的 `0x009` 应答设超时。发送时遇到单次 SPI 漏采也可能少一帧。控制循环采用新角度并更新估计后恢复发送。PLL 运行方式和 SPI 通信故障阈值保持原样。\n- `0x00F` 需同时提供速度限与电流限，旧版四字节写入被忽略。通过正无穷关闭速度限制仍可使用 Fibre 配置入口。\n- 使用随仓 DBC 的主站需要更新文件才能解出完整错误字。看门狗策略、清错范围和持久化配置格式保持原样。\n\n## 验证\n\n在 Linux arm64 上用 Arm GNU 14.2.1 交叉构建默认 `v3.6-56V` 固件通过。宿主用内存总线和模拟轴调用生产版 CANSimple 的订阅回调与周期调度，保留实际输入输出端口。原实现可复现缺样发帧和短帧覆盖限值，修复后用例通过。\n\n从仓库根目录可复现以下检查。DBC 生成使用 `cantools==38.0.2`。\n\n```sh\n(\n  cd Firmware\n  g++ -std=c++17 -O2 -ITests/can_simple -IMotorControl -Icommunication/can \\\n      Tests/can_simple/test.cpp communication/can/can_simple.cpp -o Tests/can_simple.exe\n  ./Tests/can_simple.exe\n  g++ -O3 -std=c++17 -I. -IMotorControl -Ifibre-cpp/include -IDrivers/DRV8301 -Idoctest \\\n      Tests/test_runner.cpp Tests/test_can.cpp Tests/test_ams_spi.cpp -o Tests/test_can.exe\n  ./Tests/test_can.exe\n)\n(\n  cd tools\n  python create_can_dbc.py\n  python test_can_dbc.py\n)\n```\n\n- CAN、AMS 和计数相关测试共 17 项，213 个断言通过。新增用例覆盖 Idle、负载源切换、回零、无感、停更及恢复，以及短帧、RTR、负值、NaN、正负无穷和合法零限值。\n- DBC 覆盖 8 个节点各 5 种错误字的编解码，包含零、低位、bit 35、高低组合及 bit 63。\n- QEMU Cortex-M4 执行同一固件镜像的编码器更新、CAN 订阅回调和周期调度，模拟外设输入并在发送出口采集载荷。24 组测速场景及 11 组 AMS SPI 收数场景通过。冷启动无角度时保持静默。连续漏采从第一次起停止回复，8 kHz 下错误率从零开始时仍在第 411 个周期报告 SPI 故障。恢复后重新上报，已锁存的错误保留。\n- 实板经 USB DFU 刷写后读回应用与参数扇区，应用与构建产物一致，参数扇区不变。Fibre 读回 376 项配置一致，Idle 下编码器更新，错误字为零。未直接抓取实板 CAN 帧，未在实物上断开传感器或执行运动。\n\nFixes #1\nFixes #2\nFixes #3\n"
+      }
+    },
+    {
       "id": "commit-b19f82db27697c7984ff57f2dac3dfad2579d630",
       "type": "commit",
       "ts": "2026-12-15T01:44:54Z",
