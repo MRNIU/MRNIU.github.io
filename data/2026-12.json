@@ -18,6 +18,110 @@
       }
     },
     {
+      "id": "commit-b2186669fc205eed08f1185330757daeb5bd1f26",
+      "type": "commit",
+      "ts": "2026-12-17T01:33:11Z",
+      "repo": "MRNIU/skills",
+      "semantic": "feat",
+      "data": {
+        "sha": "b2186669fc205eed08f1185330757daeb5bd1f26",
+        "message": "feat(skills): 补齐多模型审查与失效分支清理流程\n\nmulti-review 在 Skill 描述和参与者说明中重复固定模型名称，可能与 reviewers.json 中的实际选择器漂移。改为以 reviewers.json 作为项目内配置来源，并补充跨层一致性审计指引，覆盖权威来源、派生表示、实际消费者、测试和证据边界。\n\nsmart-commit 声明支持清理本地失效分支，却没有对应的判断步骤。新增仅处理本地分支的流程，通过上游状态、合并基线和 worktree 检查筛选候选，保留含未合并提交或状态不明的分支，不绕过 Git 的删除保护。\n\n集中维护模型选择器可以减少更新 DSH 或模型时的文案漂移。跨层审计和分支清理均按需触发，保留现有 Skill 职责边界。\n\n验证：git diff --cached --check 通过。此次只改文档，未运行测试。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 60,
+        "deletions": 4
+      }
+    },
+    {
+      "id": "commit-e355dc8243e6fa88d0a61524406c209acffa1959",
+      "type": "commit",
+      "ts": "2026-12-17T00:46:26Z",
+      "repo": "MRNIU/skills",
+      "semantic": "feat",
+      "data": {
+        "sha": "e355dc8243e6fa88d0a61524406c209acffa1959",
+        "message": "feat(smart-commit): 实质性变更默认写明问题、解决方案和选择理由\n\n原规则按改动复杂度决定正文详略，只要求概述问题、变化、影响和验证。\n一行条件判断也可能改变默认行为。只记录改了什么，后续维护者很难\n从 Git 历史判断旧规则保护了什么、为什么采用新方案，或者回退时\n会重新引入哪些问题。\n\n实质性变更默认写详细正文。明确要求详细提交时，小改动也交代触发\n场景、解决办法和选择依据。涉及既有约束时，按需追溯原设计目的，\n说明保留的行为、方案代价和迁移要求。用具体决策替代对话中的方案\n编号，仓库从标题生成发布说明时也检查摘录后的文字能否独立读懂。\n\n不同变更需要的证据不同。修复优先对照同一反例，重构说明哪些行为\n得到保留，性能优化给出基线与实测结果。区分本提交验证与整组回归，\n如实记录未覆盖范围。用分类指引和零重试配置示例说明写法，允许\n合并或省略不适用的段落，避免为机械改动填充固定模板。\n\n开发容器内 quick_validate.py 结构校验和 git diff --cached --check\n均通过。未对各类提交逐一进行生成测试。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 37,
+        "deletions": 3
+      }
+    },
+    {
+      "id": "commit-7b66416c3ddf0335655c06c08df418a78b00870d",
+      "type": "commit",
+      "ts": "2026-12-16T08:22:48Z",
+      "repo": "MRNIU/skills",
+      "semantic": "feat",
+      "data": {
+        "sha": "7b66416c3ddf0335655c06c08df418a78b00870d",
+        "message": "feat(skills): 初始化个人技能仓库并支持多客户端复用\n\n集中维护 multi-review、smart-commit 和 upstream-pr-driver，保留各自的界面元数据、审查脚本和 PR 参考资料。\n\n让 multi-review 按实际加载的技能目录定位脚本，避免在其他客户端中依赖固定的 Codex 安装路径。补充按目录建立软链接的用法，跳过已有路径，忽略本地缓存及环境文件。\n\n三个技能均通过结构及元数据校验。验证了软链接的创建与冲突保护，以及通过原入口加载多模型审查配置的行为。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 542,
+        "deletions": 0
+      }
+    },
+    {
+      "id": "commit-23b560b61a109e794e57ac26357b21539d34db0c",
+      "type": "commit",
+      "ts": "2026-12-16T03:55:50Z",
+      "repo": "MRNIU/odrive-can-driver",
+      "semantic": "feat",
+      "data": {
+        "sha": "23b560b61a109e794e57ac26357b21539d34db0c",
+        "message": "feat: 合入 ssXue MINI 0.5.8 编解码与原始反馈缓存 (#1)\n\n为 Rust 和原生 C17 提供独立 0.5.8 入口，保留 0.5.1 默认 API\n和单操作槽 Driver。按固定固件校验心跳标志、64 位错误、双限值、\n零载荷查询与快照，更新 0.4.0 的使用说明和发布元数据。\n\nPR 七项检查通过，包含固件 CANSimple 宿主对测、Linux vcan\n双向收发、旧版回归与嵌入式目标检查。未做实板运动验证。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 3150,
+        "deletions": 548
+      }
+    },
+    {
+      "id": "pr-1-MRNIU/odrive-can-driver",
+      "type": "pull_request",
+      "ts": "2026-12-16T03:51:30Z",
+      "repo": "MRNIU/odrive-can-driver",
+      "semantic": "feat",
+      "data": {
+        "number": 1,
+        "title": "feat: 为 C17 和 Rust 增加 ssXue MINI 0.5.8 支持并准备 0.4.0",
+        "state": "merged",
+        "body": "## 变更目的\n\nssXue MINI `mks-fw-v0.5.8` 与 0.5.1 复用命令号和帧长。用 0.5.1 解释节点 1 的 `0x021 0000000001000080` 会读出轴状态 `0x80000001`。同样，`0x023 0000000004000080` 的电机错误低 32 位为零，按旧版读取会漏掉 bit 34 和 bit 63。\n\n## 改动与兼容性\n\n- 依据 [固定固件协议](https://github.com/ssXue/mks-odrive-mini-firmware/blob/6497278492b05b4b1711050a83a1cf13038fb62c/docs/can-protocol.rst) 与 [CANSimple 实现](https://github.com/ssXue/mks-odrive-mini-firmware/blob/6497278492b05b4b1711050a83a1cf13038fb62c/Firmware/communication/can/can_simple.cpp)，为 C17 和 Rust 增加独立的 0.5.8 双向编解码与每节点 12 类原始反馈缓存。\n- 拆分心跳状态和标志，保留 64 位错误、有符号母线电流、控制器错误和故障快照页。区分空数据帧、单字节参数、经典 RTR 与回复。双限值要求两个有限非负数。\n- 0.5.1 保留原有入口、缓存与单操作槽 Driver。0.5.8 的总线分发、查询节奏、超时和设备许可由应用决定。两版不能通过帧长自动识别。\n- 为 0.4.0 更新支持矩阵、安装和消费示例。沿用已有依赖和 Embassy 固定修订。\n\n## 验证\n\n- GCC 和 Clang ASan/UBSan 各通过 7 项 CTest，覆盖原版与 135 条 0.5.8 共享向量。外部 CMake 消费工程、Cortex-M7 链接和 Doxygen 通过。\n- 双向对测直接编译 ssXue `64972784` 的 CANSimple 和固件自带的宿主轴模型，覆盖周期心跳、测速、高位错误、母线回馈、故障快照、限值与严格 watchdog。\n- Rust 默认配置、文档测试、Clippy、rustdoc、thumbv6m 和 STM32H723 检查通过。组合后端宿主测试 43 项通过。需要专用 vcan 的集成用例由 CI 运行，含 DLC 0 查询和 64 位回复。\n- `cargo package --locked --offline` 验证成功，包内包含两版协议向量和操作轨迹。README 的 C 与 Rust 查询示例均已运行。\n\n测试覆盖宿主和交叉构建，未接入物理总线或操作电机。"
+      }
+    },
+    {
+      "id": "commit-6f45a8ff80c878613a472c7986022c901933166e",
+      "type": "commit",
+      "ts": "2026-12-16T03:50:51Z",
+      "repo": "MRNIU/odrive-can-driver",
+      "semantic": "chore",
+      "data": {
+        "sha": "6f45a8ff80c878613a472c7986022c901933166e",
+        "message": "chore(release): 准备 odrive_can_driver 0.4.0\n\n更新本包版本和安装示例，保持依赖及 Embassy 固定修订不变。\n明确从 0.3.1 升级后可使用原生 C17 库和独立原始缓存。区分\n0.5.1 的单操作槽 Driver 与 ssXue 0.5.8 的应用调度接入方式，\n给出两版的固定源码依据、watchdog 边界、字段宽度与帧形态。\n\n说明共享向量、固件宿主对测和专用 vcan 的覆盖范围。分别编译\n运行 README 的 C17 和 Rust 示例，两者均为节点 1 构造了\n标准 ID 0x23、DLC 0 的普通数据帧查询。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 48,
+        "deletions": 13
+      }
+    },
+    {
+      "id": "commit-39908d0c66a985f5057070e5459d47ab6bc4bbb3",
+      "type": "commit",
+      "ts": "2026-12-16T03:49:50Z",
+      "repo": "MRNIU/odrive-can-driver",
+      "semantic": "feat",
+      "data": {
+        "sha": "39908d0c66a985f5057070e5459d47ab6bc4bbb3",
+        "message": "feat(rust): 支持 ssXue MINI 0.5.8 协议和分节点反馈缓存\n\n增加 protocol::fw_v0_5_8。显式区分数据帧查询、带 DLC 的 RTR、\n写命令和回复，保留心跳原始字节、64 位电机错误、单页快照和\n带符号的母线电流。写命令要求有限值，解码保留未知位和浮点\n原始位模式，两个版本共用长度检查与小端转换。\n\n每个节点独立保存 12 类反馈，拒绝更早的接收时刻，同一时刻\n后写生效。调用方决定新鲜度、调度和控制资格。保留 0.5.1 顶层\n导出、消息结构和 Driver，避免同命令号的反馈落入错误布局。\n\nRust 和 C17 共读独立预期，验证 135 条新版向量与原版回归。\n在 Linux 用默认配置和三个后端组合运行 cargo test --locked\n--all-targets，组合配置 43 项通过，vcan 一项留给 CI 专用接口。\n扩展该用例传输零载荷查询和置位 34、63 的错误回复并通过编译。\nrustdoc、文档测试、Clippy、thumbv6m 无标准库构建和 H723\n目标 Clippy 通过。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1281,
+        "deletions": 81
+      }
+    },
+    {
+      "id": "commit-e5111b3d3a32f426eba6abcfba333d202b43d387",
+      "type": "commit",
+      "ts": "2026-12-16T03:44:49Z",
+      "repo": "MRNIU/odrive-can-driver",
+      "semantic": "feat",
+      "data": {
+        "sha": "e5111b3d3a32f426eba6abcfba333d202b43d387",
+        "message": "feat(c): 支持 ssXue MINI 0.5.8 双向 CANSimple 与原始反馈缓存\n\n两版复用命令号但字段不同。用旧解码器读取节点 1 的 0x021\n0000000001000080 会把轨迹完成位读进轴状态，读取 0x023\n0000000004000080 会丢掉电机错误的第 34 和 63 位。\n\n按 mks-fw-v0.5.8 的 64972784 新增独立的 v058 接口。逐字节\n保留心跳标志，完整传递 64 位电机错误、母线电压与电流、控制器\n错误和故障快照。区分零载荷查询、带参数查询、RTR 与回复。\n速度和电流上限成对编码，先拒绝非有限数再判负，失败不改输出。\n\n按回复类别缓存单调接收时刻和原始值。缓存不决定控制资格，\n不把心跳当作写入确认。只抽取两版共用帧、字节转换和测试读取\n逻辑，0.5.1 入口、单槽 Driver 和旧向量沿用原语义。\n\n在 Linux 宿主用 GCC 和 Clang ASan/UBSan 跑 CTest 各 7 项，\n覆盖 135 条新向量、旧版协议和 Driver。负无穷电流反例修复前\n诊断错误，修后通过。用固件原版 CANSimple 和自带宿主轴模型\n双向对测，外部 CMake 消费、Cortex-M7 交叉链接和 Doxygen\n均通过。CI 固定固件提交复跑对测，不涉及物理总线或电机。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 1821,
+        "deletions": 454
+      }
+    },
+    {
       "id": "commit-074e37bcf1bacece875a99f2f972fcbb49ff3b00",
       "type": "commit",
       "ts": "2026-12-16T01:42:03Z",
