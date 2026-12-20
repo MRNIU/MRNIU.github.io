@@ -18,6 +18,19 @@
       }
     },
     {
+      "id": "commit-75fdebe8b7304abff6e0e459d790758cadecdc61",
+      "type": "commit",
+      "ts": "2026-12-19T02:08:58Z",
+      "repo": "MRNIU/skills",
+      "semantic": "feat",
+      "data": {
+        "sha": "75fdebe8b7304abff6e0e459d790758cadecdc61",
+        "message": "feat(multi-review): 支持多模型发起方并通过 magpie 网关直连审查\n\n原先 multi-review 写死由 GPT 主持，所有审查者通过 dsh headless\n调用，且只能在 Claude、DeepSeek、Gemini 间固定派发。Claude、GPT\n作为发起方时无法参与，DSH 的模型目录和补丁配置也成为额外依赖。\n\n审查者改为直接请求本机 magpie 网关的 OpenAI 兼容\n/v1/chat/completions，不经过 agent CLI。网关地址优先取 MAGPIE_ADDR，\n其次读 ~/.config/magpie/gateway.json 的 addr，最后回退\n127.0.0.1:3425。这样不同客户端的发起方行为一致，请求不带工具和\n会话上下文，也不会继承仓库访问权；代价是失去通过子 agent 补查\n代码的能力，补证仍由主持者完成。\n\n审查者目录内联为 review.py 的 REVIEWERS，包含 claude、gpt、\ndeepseek、gemini 四家 magpie 模型 id 和可选推理强度。\n--host 标明当前发起方并从默认审查者中排除，显式把发起方列入\n--to 会被拒绝；未知 host 或审查者的报错会列出可用别名。移除了\n遗留的 --to both。结果按模型记录请求参数、网关回执的 served_model\n以及结构化报告，超时、网关不可达、HTTP 错误和无效响应分别标记。\n删除 DSH 专用的 review.yml 和独立的 reviewers.json，SKILL.md 与\nREADME 同步说明新的调用方式和运行约束。\n\n离线桩服务验证了各发起方的参与者集合、排除与拒绝路径、请求体\n中的模型和 reasoning_effort、429 错误映射、无效 JSON、挑战轮和\n网关不可达场景；实际探测 magpie 网关返回 13 个模型且最小聊天请求\n正常。未运行完整的真实多模型审查，py_compile 与 diff 检查通过。\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 111,
+        "deletions": 125
+      }
+    },
+    {
       "id": "commit-75901aad663763b09236a6b550e0ba544f955dac",
       "type": "commit",
       "ts": "2026-12-17T02:56:55Z",
