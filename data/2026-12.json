@@ -9,11 +9,11 @@
       "semantic": null,
       "data": {
         "weekRange": "2026-12-14 ~ 2026-12-20",
-        "content": "TruckLuck 这周 24 个 commit 一路 feat/docs/build 直接推上 main， 0 个 PR、0 个 review，真是“大运临头”式发布节奏； PixelLens 从上周 19 个 commit 缩到 3 个发布动作，还出现 1.1.0 (2) 这种版本号也要返工的痕迹。 ssXue/mks-odrive-mini-firmware 用 4 个 issue 精准点名 SPI 阻塞、DBC 位宽与 CAN DLC 校验，但 0 个 commit、0 个 PR，开单不修； EHAPower/devcontainers 两个 fix 延续上周 ARM64 带 TriCore 工具链的路线，算本周唯一在跟构建机正面对线的项目。",
-        "status": "draft",
+        "content": "这周 56 commits、4 个 PR、0 reviews、0 comments，基本是 Git 版“自说自话”： TruckLuck 24 个 commit 全走 main， PixelLens 从上周 21 个 render 折腾缩成 3 个 docs/release， VR 侧不是漂移是直接起飞。 ssXue/mks-odrive-mini-firmware 用 16 个 fix/docs/tools commit + 3 个无人 review 的 PR + 5 个 issue 给自己开售后单， odrive-can-driver 再追着 0.5.8 协议跑向 0.4.0，固件和驱动这对组合连 review 都不请。 MRNIU/skills 连仓库初始化都能 feat 5 次， EHAPower/devcontainers 还在逐条补 httpx 和 Pydantic， Dockerfile 修得像下周还要继续补课的清单。",
+        "status": "final",
         "stats": {
-          "totalCommits": 29,
-          "topRepo": "MRNIU/TruckLuck"
+          "totalCommits": 56,
+          "topRepo": "ssXue/mks-odrive-mini-firmware"
         }
       }
     },
