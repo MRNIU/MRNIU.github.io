@@ -2,6 +2,48 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "ai-roast-2026-12-21",
+      "type": "ai_roast",
+      "ts": "2026-12-27T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "weekRange": "2026-12-21 ~ 2026-12-27",
+        "content": "MRNIU/skills 这周 3 个 commit 全在 multi-review 上，先 fix 固定默认审查模型名单，再 refactor 动态发现模型，接着 fix Claude 推理参数，等于自己把上一步的“固定”推翻了。更妙的是一个讲 PR 协作的 Agent Skills 仓库，本周 0 PR、0 review、0 issue，只有“审查自己的审查流程”。上周还是 feat(skills) 的扩展节奏，这周直接转成 fix/refactor 的原路返回，建议把 smart-commit 也升级成 smart-revert。",
+        "status": "draft",
+        "stats": {
+          "totalCommits": 3,
+          "topRepo": "MRNIU/skills"
+        }
+      }
+    },
+    {
+      "id": "commit-f8d55d5f19609c7e97217990bf7a451d90ff38f9",
+      "type": "commit",
+      "ts": "2026-12-25T14:48:07Z",
+      "repo": "MRNIU/skills",
+      "semantic": "fix",
+      "data": {
+        "sha": "f8d55d5f19609c7e97217990bf7a451d90ff38f9",
+        "message": "fix(multi-review): 固定默认审查模型名单\n\n按名称推断系列会把不同版本的代号划为独立系列，导致 GPT-6.3 Astra\n主持时默认选出 13 个外部模型。网关新增模型也会扩大审查范围。\n\n在 DEFAULT_MODELS 集中维护 Astra、Opus、Carbon 和 DeepSeek Flash\n的 Magpie ID。每轮排除主持者，报告缺席的模型并继续请求其余成员。\n更新默认名单只需修改这一处。同步更新 Skill 与 README 的调用说明。\n\n原先显式传入 --to latest 的调用应省略 --to 以使用固定名单。\n保留 --to all 和按具体模型 ID 选择的用法。\n\ndevbox 中 10 项模拟网关 CLI 用例通过。本机 Magpie 名单预览确认\nGPT-6.3 Astra 主持时仅选中 Opus、Carbon 和 DeepSeek Flash。\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 21,
+        "deletions": 65
+      }
+    },
+    {
+      "id": "commit-449d80ce1e96d022e1edd6203b8c67b8bf3d7173",
+      "type": "commit",
+      "ts": "2026-12-25T13:13:54Z",
+      "repo": "MRNIU/skills",
+      "semantic": "refactor",
+      "data": {
+        "sha": "449d80ce1e96d022e1edd6203b8c67b8bf3d7173",
+        "message": "refactor(multi-review): 动态发现模型并移除兼容流程\n\n将模型选择改为读取 Magpie 模型目录，默认按可识别系列选择最新版本，并允许按 ID 选择全部或指定模型。删除固定供应商别名、审查分类和结构化 JSON 挑战流程，改为自然语言驱动的自由格式审查。\n\n按模型能力设置请求参数，区分目录访问失败、HTTP 拒绝、截断、无效响应和超时，并独立保留每个审查者的结果。更新 Skill 与 README 用法。\n\n在 devbox 中验证动态选择与失败路径，并通过本机 Magpie 测试最新系列调用、Claude Opus/Claude Sonnet 与严格范围内多模型返回。\n\nSigned-off-by: Niu Zhihong <zhihong@nzhnb.com>",
+        "additions": 253,
+        "deletions": 392
+      }
+    },
+    {
       "id": "commit-50917c44499dc7289dd5df83d037861a24525724",
       "type": "commit",
       "ts": "2026-12-24T05:56:26Z",
