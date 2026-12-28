@@ -9,8 +9,8 @@
       "semantic": null,
       "data": {
         "weekRange": "2026-12-21 ~ 2026-12-27",
-        "content": "MRNIU/skills 这周 3 个 commit 全在 multi-review 上，先 fix 固定默认审查模型名单，再 refactor 动态发现模型，接着 fix Claude 推理参数，等于自己把上一步的“固定”推翻了。更妙的是一个讲 PR 协作的 Agent Skills 仓库，本周 0 PR、0 review、0 issue，只有“审查自己的审查流程”。上周还是 feat(skills) 的扩展节奏，这周直接转成 fix/refactor 的原路返回，建议把 smart-commit 也升级成 smart-revert。",
-        "status": "draft",
+        "content": "MRNIU/skills 这周 3 个 commit 全是 fix 和 refactor， 0 PR、0 review，连 issue 都没有，像 multi-review 在仓库里自己审查自己。从固定默认名单到动态发现再适配 Claude 推理参数，三天内把审查流程重构一遍又修回一半，最后连个 PR 都没吐出来， upstream-pr-driver 看了都得摇头。",
+        "status": "final",
         "stats": {
           "totalCommits": 3,
           "topRepo": "MRNIU/skills"
