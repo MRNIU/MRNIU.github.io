@@ -1,21 +1,21 @@
 {
   "user": "MRNIU",
-  "generatedAt": "2026-12-28T02:07:37.717Z",
+  "generatedAt": "2026-12-29T02:11:44.706Z",
   "stats": {
     "totalCommits": 2363,
-    "totalPRs": 269,
+    "totalPRs": 270,
     "totalReviews": 6,
     "totalIssues": 95,
     "totalComments": 196,
     "activeRepos": 90,
     "earliestEvent": "2017-11-13T08:04:30Z",
-    "latestEvent": "2026-12-27T00:00:00Z"
+    "latestEvent": "2026-12-29T01:55:21Z"
   },
   "months": [
     {
       "key": "2026-12",
       "file": "2026-12.json",
-      "eventCount": 92,
+      "eventCount": 93,
       "repos": [
         "EHAPower/devcontainers",
         "MRNIU/PixelLens",
@@ -25,16 +25,16 @@
         "ssXue/mks-odrive-mini-firmware"
       ],
       "breakdown": {
+        "pull_request": 5,
         "ai_roast": 3,
         "commit": 78,
-        "pull_request": 4,
         "issue": 6,
         "issue_comment": 1
       },
       "repoBreakdown": {
+        "ssXue/mks-odrive-mini-firmware": 25,
         "MRNIU/skills": 8,
         "MRNIU/odrive-can-driver": 5,
-        "ssXue/mks-odrive-mini-firmware": 24,
         "EHAPower/devcontainers": 4,
         "MRNIU/PixelLens": 24,
         "MRNIU/TruckLuck": 24

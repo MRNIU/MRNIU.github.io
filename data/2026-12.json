@@ -2,6 +2,19 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "pr-9-ssXue/mks-odrive-mini-firmware",
+      "type": "pull_request",
+      "ts": "2026-12-29T01:55:21Z",
+      "repo": "ssXue/mks-odrive-mini-firmware",
+      "semantic": "test",
+      "data": {
+        "number": 9,
+        "title": "test(firmware): 在上电或欠压复位后试验 500 ms 栅极关断延时",
+        "state": "open",
+        "body": "## 实验结果\n\n**直接开启电池时，0.5.8-dev 仍然出现 USB 无法枚举。** 重新插拔 USB 和单独复位 STM32 后均未恢复。此草稿保留实测版本和复现条件，供后续定位。\n\nMKS ODrive MINI 在空开已闭合时随电池缓慢升压，原版 0.5.8 曾出现 USB 无法枚举。先开启电池、再闭合空开时可正常枚举。本次实验检验推迟时钟与外设初始化 500 ms 能否避免该现象。\n\n## 改动范围\n\n- 仅影响 v3.6-56V 构建。读取 `main` 已保存的 RCC 复位标志，POR 或 BOR 置位时执行等待，包括启动检查追加软件复位的情况。\n- 在 HAL 初始化和切换外部晶振前，先将 PB12 的输出锁存值写低，再设为推挽输出。用 16 MHz HSI 驱动 SysTick 轮询 8,000,000 周期，随后停用并清零 SysTick。\n- 纯软件复位与 DFU 入口跳过等待。冷启动时 USB 和 CAN 的初始化相应推迟，HAL 的 uptime 和 first_ready_ms 从延时之后计时。\n\n## 验证记录\n\n| 验证项 | 结果 |\n| --- | --- |\n| 构建基线 | 使用 Arm GNU Toolchain 14.2.1 重建原版，BIN 与 0.5.8 发布版逐字节一致。实验版以 v3.6-56V 编译通过。 |\n| ARM 指令仿真 | 从复位向量执行，检查 POR、BOR、混合标志、纯软件复位及 DFU 路径。核对 PB12 操作顺序和 SysTick 重载值，仿真注入计数完成标志。 |\n| 实板刷写 | 7 个应用扇区读回通过，256 KiB NVM 逐字节一致。退出 DFU 后 USB 枚举正常，版本为 0.5.8-dev，376 项配置与刷前一致。 |\n| 电池直接上电 | 仍无法枚举，复测未达到预期。 |\n\n故障当次缺少母线、5 V、3.3 V 和 NRST 的同步波形，也没有 MCU 执行位置或内部 CAN 抓帧，尚无法确认是否执行到延时代码。电源和固件启动路径均待定位。\n"
+      }
+    },
+    {
       "id": "ai-roast-2026-12-21",
       "type": "ai_roast",
       "ts": "2026-12-27T00:00:00Z",
