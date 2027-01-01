@@ -2,6 +2,135 @@
   "month": "2026-12",
   "events": [
     {
+      "id": "ai-summary-year-2026",
+      "type": "ai_summary",
+      "ts": "2026-12-31T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "period": "year",
+        "range": {
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "label": "2026"
+        },
+        "content": "2026 年整体从 2025 年以 bmalloc 重构为主的节奏，转向更广的 feature 开发：全年 496 个 commit、65 个 PR、21 个 issue 和 38 条评论，活跃仓库达到 52 个，核心产出集中在 MRNIU/MRNIU.github.io 与 OS 内核相关模块。技术轨迹明显围绕 TrapContext、aarch64/x86_64 VMM、SBI ecall、futex、COW fork 和 ext2 等系统底层能力展开， dominant semantic tag 从 refactor 变为 feat，说明工作重心从内部整理转向功能实现。活动节奏呈现 3 月、5 月和 12 月三个高峰，其中 5 月提交了 26 个 PR 和 21 条评论，协作交流最密集； 7 月至 8 月明显低谷， 8 月仅有 1 个 commit。协作上总体仍以个人开发为主，全年只留下 4 条 review，但从样本看质量很高，能准确指出 RV32 下 usize 类型问题、COW 与 swap-in 锁粒度死锁风险、futex robust list 覆盖等深层实现细节。最强的工程习惯是持续用 style、test、feat、fix 等小步提交收敛复杂内核改动，并通过 feat: v1.1.x 和 misc: update copyright 等保持版本与维护节奏。相比 2025 年几乎无 review 和 issue 的状态， 2026 年 issue 增至 21 个、review 与评论也有初步参与，说明项目开始从单人封闭开发向更可审查、更可协作的形态过渡。",
+        "highlights": [
+          "496 commits, 65 PRs, 4 reviews, 21 issues, 38 comments, 52 active repos",
+          "Top repo: MRNIU/MRNIU.github.io"
+        ],
+        "patterns": [
+          "Primary activity type: feat",
+          "Commit-heavy period",
+          "Review activity present"
+        ],
+        "risks": [],
+        "stats": {
+          "totalCommits": 496,
+          "totalPRs": 65,
+          "totalReviews": 4,
+          "totalIssues": 21,
+          "totalComments": 38,
+          "activeRepos": 52,
+          "topRepo": "MRNIU/MRNIU.github.io"
+        },
+        "continuity": {
+          "carriedThemes": [],
+          "changedSincePrevious": [
+            "Top repo shifted from MRNIU/bmalloc to MRNIU/MRNIU.github.io",
+            "Dominant semantic tag changed from refactor to feat",
+            "Commit volume increased by 174"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-summary-quarter-2026-Q4",
+      "type": "ai_summary",
+      "ts": "2026-12-31T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "period": "quarter",
+        "range": {
+          "start": "2026-10-01",
+          "end": "2026-12-31",
+          "label": "2026-Q4"
+        },
+        "content": "2026-Q4 开发重心从上一季度的 Factorio 模组工程转向 EHAPower/eha-sdk 为主的嵌入式 SDK 与工具链建设，共提交 137 个 commit， feat 仍是最主要语义标签，提交量较 2026-Q3 的 88 个 commit 明显增长。主要项目主题围绕 eha-tool 命令工作台、Fieldkit 现场诊断插件、有界 Unix IPC 客户端、CAN/USB 传输修复以及 WebUI 冻结与体验优化展开，期间多次出现 revert 与 refactor，说明架构边界仍在收敛。协作上仍以个人提交为主， 0 次 review 与上一季度一致，但 PR 从 8 个降至 5 个， issue 从 0 个增至 14 个，讨论压力更多转向 issue 跟踪与问题记录。活跃仓库数从 18 个降至 15 个，进一步聚焦到 SDK 与工具相关仓库，符合从游戏模组到基础设施的技术方向切换。时间分布上， 10 月和 12 月提交密集，分别为 50 和 78 个 commit， 11 月回落至 9 个 commit，但 11 月集中出现 8 个 issue，说明该阶段更多用于反馈收集与问题澄清。",
+        "highlights": [
+          "137 commits, 5 PRs, 0 reviews, 14 issues, 3 comments, 15 active repos",
+          "Top repo: EHAPower/eha-sdk"
+        ],
+        "patterns": [
+          "Primary activity type: feat",
+          "Commit-heavy period"
+        ],
+        "risks": [],
+        "stats": {
+          "totalCommits": 137,
+          "totalPRs": 5,
+          "totalReviews": 0,
+          "totalIssues": 14,
+          "totalComments": 3,
+          "activeRepos": 15,
+          "topRepo": "EHAPower/eha-sdk"
+        },
+        "continuity": {
+          "carriedThemes": [
+            "Dominant semantic tag stayed feat"
+          ],
+          "changedSincePrevious": [
+            "Top repo shifted from MRNIU/factorio_BestLanding to EHAPower/eha-sdk",
+            "Commit volume increased by 49"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-summary-month-2026-12",
+      "type": "ai_summary",
+      "ts": "2026-12-31T00:00:00Z",
+      "repo": null,
+      "semantic": null,
+      "data": {
+        "period": "month",
+        "range": {
+          "start": "2026-12-01",
+          "end": "2026-12-31",
+          "label": "2026-12"
+        },
+        "content": "12 月活跃度较 11 月显著上升，提交数从 9 增至 78， PR 从 0 增至 5，但 reviews 仍为 0。主要仓库从 hpmicro/hpm_sdk 切换到 ssXue/mks-odrive-mini-firmware，围绕 MKS ODrive MINI 0.5.8 的 CANSimple、SPI 超时、绝对编码器与工具链进行密集的 feat 和 fix，并完成 odrive-eha 0.5.8 与 odrive_can_driver 0.4.0 的发布准备。同期还推进 PixelLens 1.1.0 内容与商店发布、个人 skills 仓库以及 multi-review 多模型审查流程。整体延续了 11 月的 feat 主导习惯，但重心明显从 SDK 相关探索转向固件协议适配与发布交付。",
+        "highlights": [
+          "78 commits, 5 PRs, 0 reviews, 6 issues, 1 comments, 6 active repos",
+          "Top repo: ssXue/mks-odrive-mini-firmware"
+        ],
+        "patterns": [
+          "Primary activity type: feat",
+          "Commit-heavy period"
+        ],
+        "risks": [],
+        "stats": {
+          "totalCommits": 78,
+          "totalPRs": 5,
+          "totalReviews": 0,
+          "totalIssues": 6,
+          "totalComments": 1,
+          "activeRepos": 6,
+          "topRepo": "ssXue/mks-odrive-mini-firmware"
+        },
+        "continuity": {
+          "carriedThemes": [
+            "Dominant semantic tag stayed feat"
+          ],
+          "changedSincePrevious": [
+            "Top repo shifted from hpmicro/hpm_sdk to ssXue/mks-odrive-mini-firmware",
+            "Commit volume increased by 69"
+          ]
+        }
+      }
+    },
+    {
       "id": "pr-9-ssXue/mks-odrive-mini-firmware",
       "type": "pull_request",
       "ts": "2026-12-29T01:55:21Z",
